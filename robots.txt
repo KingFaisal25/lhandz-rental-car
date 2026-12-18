@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lhandzrentalcar.web.id/sitemap.xml
