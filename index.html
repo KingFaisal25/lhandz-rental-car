@@ -1012,6 +1012,25 @@ dialog.panel-booking::backdrop,dialog#lightbox::backdrop{animation:fadein .3s ea
   .surat{box-shadow:none;max-width:none;font-size:15.5px}
   .reveal{opacity:1;transform:none}
 }
+
+/* Paket animasi canggih: transform/opacity saja, hormati reduced-motion */
+@media (prefers-reduced-motion:no-preference){
+ .hero-photo{animation:lh-float 6s ease-in-out infinite}
+ .stage-floor::before{animation:lh-shadow 6s ease-in-out infinite}
+ @keyframes lh-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+ @keyframes lh-shadow{0%,100%{transform:translateX(-50%) scaleX(1);opacity:1}50%{transform:translateX(-50%) scaleX(.92);opacity:.75}}
+ .sec-head h2::after,.info-grid h2::after{transform-origin:left}
+ .sec-head.anim-masuk h2::after{animation:lh-draw 560ms cubic-bezier(.65,0,.35,1) both}
+ @keyframes lh-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #chatFab{opacity:0;transform:translateY(14px) scale(.94);pointer-events:none}
+ #chatFab.lh-show{opacity:1;transform:none;pointer-events:auto;transition:opacity .28s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.16,1,.3,1)}
+ #chatFab.lh-pulse{animation:lh-pulse .9s cubic-bezier(.16,1,.3,1) .35s 1}
+ @keyframes lh-pulse{0%{box-shadow:0 0 0 0 rgba(214,179,106,.55)}100%{box-shadow:0 0 0 18px rgba(214,179,106,0)}}
+}
+.lh-dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.lh-total{display:inline-block;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){#fleet .car:hover::after{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero-photo,.stage-floor::before,#chatFab{animation:none!important}#chatFab{opacity:1;transform:none;pointer-events:auto}}
 </style>
 </head>
 <body class="hero-cta-visible">
@@ -1038,7 +1057,7 @@ dialog.panel-booking::backdrop,dialog#lightbox::backdrop{animation:fadein .3s ea
 <div class="hero-price"><span>Harga mulai</span><strong id="heroPrice">Rp350.000</strong><small>/tanggal</small></div>
 <p class="lede">Brio sampai bus 60 seat, untuk paket wisata dan city tour Kota Bandung.</p>
 <ul class="hero-points">
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 18 Armada</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> <span class="lh-total" id="lhTotal">18</span> Armada</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Cinambo, Bandung</li>
 </ul>
 <button type="button" class="btn btn-gold hero-cta" id="heroCta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> Booking via WhatsApp</button>
@@ -2481,6 +2500,50 @@ $('kosongkanSurat').addEventListener('click', function(){
 renderSurat();
 
 render();
+})();
+</script>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+/* counter 18 sekali */
+var total=document.getElementById('lhTotal');
+if(total&&!reduce.matches&&'IntersectionObserver' in window){
+ var done=false,io=new IntersectionObserver(function(en){en.forEach(function(e){
+  if(!e.isIntersecting||done)return;done=true;io.disconnect();var t0=null;
+  function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/420,1);total.textContent=Math.round(1+17*(1-Math.pow(1-k,2)));if(k<1)requestAnimationFrame(step);else total.textContent='18';}
+  requestAnimationFrame(step);});},{threshold:.4});
+ io.observe(total);
+}
+/* partikel debu emas: delta-time, berhenti di luar layar/tab tersembunyi */
+var hv=document.querySelector('.hero-visual');
+if(hv&&!reduce.matches){
+ var cv=document.createElement('canvas');cv.className='lh-dust';cv.setAttribute('aria-hidden','true');hv.appendChild(cv);
+ var ctx=cv.getContext('2d'),W=0,H=0,ps=[],run=false,raf=0,last=0,seed=7;
+ function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+ function size(){var r=hv.getBoundingClientRect();W=cv.width=Math.max(1,r.width|0);H=cv.height=Math.max(1,r.height|0);
+  var n=fine.matches?42:16;ps=[];for(var i=0;i<n;i++)ps.push({x:rnd()*W,y:rnd()*H,r:.8+rnd()*1.7,v:4+rnd()*9,ph:rnd()*6.28});}
+ function frame(t){if(!run)return;var dt=Math.min((t-last)/1000,.05)||.016;last=t;ctx.clearRect(0,0,W,H);
+  for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.v*dt;p.x+=Math.sin(t/1400+p.ph)*6*dt;
+   if(p.y<-4){p.y=H+4;p.x=rnd()*W;}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle='rgba(245,216,154,'+(.25+.35*Math.abs(Math.sin(t/900+p.ph)))+')';ctx.fill();}
+  raf=requestAnimationFrame(frame);}
+ function setRun(on){if(on&&!run&&!document.hidden){run=true;last=performance.now();raf=requestAnimationFrame(frame);}
+  else if(!on&&run){run=false;cancelAnimationFrame(raf);}}
+ size();addEventListener('resize',size,{passive:true});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){setRun(en[0].isIntersecting);}).observe(hv);else setRun(true);
+ document.addEventListener('visibilitychange',function(){setRun(!document.hidden&&hv.getBoundingClientRect().bottom>0);});
+ if(reduce.addEventListener)reduce.addEventListener('change',function(e){if(e.matches){setRun(false);cv.remove();}});
+}
+/* FAB muncul setelah hero lewat, denyut sekali */
+var fab=document.getElementById('chatFab'),hero=document.querySelector('.hero');
+if(fab&&hero&&!reduce.matches&&'IntersectionObserver' in window){
+ var pulsed=false;
+ new IntersectionObserver(function(en){var past=!en[0].isIntersecting&&en[0].boundingClientRect.top<0;
+  fab.classList.toggle('lh-show',past);
+  if(past&&!pulsed){pulsed=true;fab.classList.add('lh-pulse');}
+ },{threshold:0}).observe(hero);
+}else if(fab){fab.classList.add('lh-show');}
 })();
 </script>
 </body>
