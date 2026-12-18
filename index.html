@@ -1023,15 +1023,131 @@ dialog.panel-booking::backdrop,dialog#lightbox::backdrop{animation:fadein .3s ea
 .area-card p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
 .area-card a{color:var(--gold);font-weight:700}
 @media(min-width:760px){.area-grid{grid-template-columns:repeat(3,1fr)}}
-body.menu-open{overflow:hidden}body.menu-open #chatFab{opacity:0!important;transform:translateY(14px) scale(.94);pointer-events:none!important}.burger{transition:transform .15s}.burger svg path{transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s;transform-origin:center}body.menu-open .burger svg path:nth-child(1){transform:translateY(5px) rotate(45deg)}body.menu-open .burger svg path:nth-child(2){opacity:0}body.menu-open .burger svg path:nth-child(3){transform:translateY(-5px) rotate(-45deg)}.menu-hp{position:fixed;inset:0;z-index:39;height:100dvh;overflow-y:auto;background:radial-gradient(700px 400px at 85% 0,rgba(214,179,106,.15),transparent 65%),#0B0B0D;padding:calc(74px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px))}.menu-in{max-width:720px}.menu-hp a{position:relative;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;margin-bottom:9px;text-decoration:none;border:1px solid #2E2716;border-radius:16px;background:linear-gradient(120deg,#161410,#0E0E10);transition:transform .15s,border-color .2s,box-shadow .25s}.menu-hp a:hover,.menu-hp a:focus-visible{border-color:rgba(214,179,106,.65);box-shadow:0 10px 30px rgba(214,179,106,.16)}.menu-hp a:active,.m-no{color:var(--gold);font-size:12px;font-weight:800;}.m-ik{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid #57491F;border-radius:12px;color:var(--gold);background:#1A160E;box-shadow:inset 0 0 12px rgba(214,179,106,.12)}.m-ik svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.m-tx{flex:1}.m-tx b{display:block;font-size:16.5px;font-weight:800;line-height:1.25}.m-tx small{display:block;color:var(--muted);font-size:13px;line-height:1.35;}.m-panah{color:var(--gold);font-size:22px;transition:transform .2s}.menu-hp a:hover .m-panah{transform:translateX(5px)}.menu-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:20px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font-weight:800;transition:transform .15s}@keyframes menuMasuk{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.menu-hp.buka a,.menu-hp.buka .menu-cta,.menu-hp.buka .menu-hp.buka .menu-cta{animation-delay:.41s}.menu-hp.buka @media (prefers-reduced-motion:reduce){.menu-hp.buka a,.menu-hp.buka .menu-cta,.menu-hp.buka .burger svg path,.menu-hp a,.m-panah{transition:none}}
+/* ===== Menu hamburger fullscreen: rapi, modern, depth 3D halus ===== */
+body.menu-open{overflow:hidden}
+body.menu-open #chatFab{opacity:0!important;transform:translateY(14px) scale(.94);pointer-events:none!important}
+.burger{position:relative;z-index:41;transition:transform .2s var(--lh-ease,cubic-bezier(.16,1,.3,1)),border-color .2s,background .2s,box-shadow .25s}
+.burger:hover{border-color:rgba(214,179,106,.55)}
+.burger:active{transform:scale(.94)}
+.burger{display:grid;place-items:center}
+.burger .b-line{display:block;width:20px;height:2.2px;border-radius:99px;background:currentColor;grid-area:1/1;transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .18s}
+.burger .b-line:nth-child(1){transform:translateY(-6px)}
+.burger .b-line:nth-child(3){transform:translateY(6px)}
+body.menu-open .burger{border-color:rgba(214,179,106,.8);background:linear-gradient(145deg,#241C0E,#141008);color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 0 1px rgba(214,179,106,.25),inset 0 1px 0 rgba(255,236,190,.25)}
+body.menu-open .burger .b-line:nth-child(1){transform:translateY(0) rotate(45deg)}
+body.menu-open .burger .b-line:nth-child(2){opacity:0;transform:scaleX(.3)}
+body.menu-open .burger .b-line:nth-child(3){transform:translateY(0) rotate(-45deg)}
+.menu-hp{position:fixed;inset:0;z-index:39;height:100dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ background:
+  radial-gradient(760px 420px at 88% -6%,rgba(214,179,106,.20),transparent 62%),
+  radial-gradient(560px 380px at -12% 78%,rgba(214,179,106,.10),transparent 65%),
+  linear-gradient(180deg,#101013 0%,#0B0B0D 46%,#08080A 100%);
+ padding:calc(78px + env(safe-area-inset-top,0px)) 0 calc(26px + env(safe-area-inset-bottom,0px));
+ opacity:0;transform:translateY(-10px) scale(.995);transition:opacity .26s ease,transform .34s cubic-bezier(.16,1,.3,1)}
+.menu-hp.buka{opacity:1;transform:translateZ(0)}
+.menu-hp.tutup{opacity:0;transform:translateY(8px) scale(.997);transition-duration:.2s}
+.menu-hp::before{content:"LHANDZ";position:fixed;right:-14px;bottom:2%;z-index:0;pointer-events:none;
+ font-size:clamp(96px,26vw,210px);font-weight:900;letter-spacing:.02em;line-height:1;color:transparent;
+ -webkit-text-stroke:1px rgba(214,179,106,.13);transform:rotate(-90deg);transform-origin:right bottom}
+.menu-hp::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+ background:repeating-linear-gradient(115deg,rgba(255,255,255,.022) 0 1px,transparent 1px 72px)}
+.menu-in{position:relative;z-index:1;max-width:700px;padding:0 18px}
+.menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:2px 2px 20px}
+.menu-eyebrow{margin:0 0 6px;color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.menu-head h2{margin:0;font-size:clamp(27px,7.4vw,38px);font-weight:900;line-height:1.08;letter-spacing:-.03em}
+.menu-head h2 em{font-style:normal;background:linear-gradient(100deg,#F3DFA8,#D6B36A 55%,#A87F35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu-sub{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.menu-sub b{color:#EDE4CF;font-weight:700}
+.menu-close{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;
+ border:1px solid rgba(214,179,106,.45);background:linear-gradient(145deg,#1D180E,#100E0A);color:#F0DDA8;
+ font-size:13.5px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,236,190,.22);
+ transition:transform .18s,border-color .2s,box-shadow .25s}
+.menu-close:hover{border-color:rgba(214,179,106,.85);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 22px rgba(214,179,106,.18),inset 0 1px 0 rgba(255,236,190,.3)}
+.menu-close:active{transform:scale(.96)}
+.menu-close svg{width:15px;height:15px}
+.menu-label{display:flex;align-items:center;gap:12px;margin:22px 2px 12px;color:#CBB27A;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.menu-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(214,179,106,.45),transparent)}
+.menu-links{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;perspective:1100px}
+.menu-links>a{min-width:0;position:relative;display:flex;align-items:center;gap:13px;min-height:68px;padding:12px 14px;text-decoration:none;
+ border:1px solid rgba(214,179,106,.20);border-radius:18px;transform-style:preserve-3d;will-change:transform;
+ background:linear-gradient(135deg,rgba(255,244,214,.075),rgba(255,255,255,.018) 42%,rgba(0,0,0,.28)),
+            linear-gradient(120deg,#191611,#0E0E10);
+ box-shadow:0 14px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,240,205,.14),inset 0 -14px 24px rgba(0,0,0,.35);
+ transition:transform .22s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .28s}
+.menu-links>a::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,232,175,.13) 48%,transparent 62%);
+ transform:translateX(-120%);transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.menu-links>a:hover,.menu-links>a:focus-visible{border-color:rgba(214,179,106,.62);
+ box-shadow:0 20px 42px rgba(0,0,0,.52),0 8px 28px rgba(214,179,106,.14),inset 0 1px 0 rgba(255,240,205,.22),inset 0 -14px 24px rgba(0,0,0,.35)}
+.menu-links>a:hover::before,.menu-links>a:focus-visible::before{transform:translateX(120%)}
+.menu-links>a:active{transform:translateY(1px) scale(.99)}
+.m-no{flex:none;transform:translateZ(14px);color:#0F0C05;background:linear-gradient(145deg,#F0DDA8,#C69F4E);
+ font-size:11px;font-weight:900;letter-spacing:.06em;padding:4px 7px;border-radius:8px;
+ box-shadow:0 6px 14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+.m-ik{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:#F0DDA8;transform:translateZ(22px);
+ border:1px solid rgba(214,179,106,.42);
+ background:linear-gradient(150deg,#2A2110,#171208 70%);
+ box-shadow:0 10px 20px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,236,190,.3),inset 0 -8px 14px rgba(0,0,0,.45)}
+.m-ik svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.m-tx{flex:1;min-width:0;transform:translateZ(16px)}
+.m-tx b{display:block;font-size:16.5px;font-weight:850;line-height:1.25;letter-spacing:-.012em}
+.m-tx small{display:block;margin-top:2px;color:var(--muted);font-size:13px;line-height:1.4;}
+.m-panah{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;transform:translateZ(18px);
+ border:1px solid rgba(214,179,106,.35);color:var(--gold);font-size:19px;line-height:1;background:rgba(214,179,106,.07);
+ transition:transform .22s cubic-bezier(.16,1,.3,1),background .2s,color .2s}
+.menu-links>a:hover .m-panah,.menu-links>a:focus-visible .m-panah{transform:translateZ(18px) translateX(3px);background:var(--gold);color:#171106}
+.menu-admin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu-admin a{display:flex;flex-direction:column;gap:3px;min-height:72px;padding:13px 15px;text-decoration:none;border-radius:18px;
+ border:1px solid rgba(214,179,106,.24);
+ background:linear-gradient(140deg,rgba(214,179,106,.13),rgba(255,255,255,.02) 55%),linear-gradient(120deg,#171410,#0E0E10);
+ box-shadow:0 14px 30px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,240,205,.16);
+ transition:transform .2s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s}
+.menu-admin a:hover,.menu-admin a:focus-visible{border-color:rgba(214,179,106,.65);transform:translateY(-2px);
+ box-shadow:0 18px 38px rgba(0,0,0,.5),0 8px 26px rgba(214,179,106,.15),inset 0 1px 0 rgba(255,240,205,.22)}
+.menu-admin a:active{transform:scale(.985)}
+.menu-admin .ma-label{display:flex;align-items:center;gap:7px;color:#CBB27A;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.menu-admin .ma-label svg{width:14px;height:14px;fill:currentColor}
+.menu-admin .ma-no{font-size:16.5px;font-weight:850;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.menu-admin .ma-wa{color:var(--muted);font-size:12.5px}
+.menu-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:14px;border:0;border-radius:16px;
+ background:linear-gradient(120deg,#F3DFA8,#D6B36A 48%,#B28A3E);color:#1A1407;font-size:16.5px;font-weight:900;letter-spacing:.01em;
+ box-shadow:0 18px 38px rgba(0,0,0,.5),0 10px 30px rgba(214,179,106,.28),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -10px 18px rgba(120,84,20,.35);
+ transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .28s,filter .2s}
+.menu-cta:hover{transform:translateY(-2px);filter:brightness(1.05);
+ box-shadow:0 22px 44px rgba(0,0,0,.55),0 14px 36px rgba(214,179,106,.36),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -10px 18px rgba(120,84,20,.35)}
+.menu-cta:active{transform:scale(.985)}
+.menu-cta .m-cta-panah{font-size:20px;line-height:1;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.menu-cta:hover .m-cta-panah{transform:translateX(4px)}
+.menu-foot{margin:16px 2px 0;text-align:center;color:#8E8E96;font-size:12.5px;line-height:1.55}
+@keyframes menuMasuk{from{opacity:0;transform:translateY(18px) rotateX(7deg)}to{opacity:1;transform:none}}
+.menu-hp.buka .menu-head,.menu-hp.buka .menu-label,.menu-hp.buka .menu-links>a,
+.menu-hp.buka .menu-admin a,.menu-hp.buka .menu-cta,.menu-hp.buka .menu-foot{
+ animation:menuMasuk .52s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
+@media(min-width:760px){
+ .menu-in{max-width:860px}
+ .menu-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menu-links>a{min-height:76px;padding:14px 16px}
+}
+@media(max-width:380px){
+ .menu-in{padding:0 14px}
+ .menu-admin{grid-template-columns:1fr}
+ .m-no{display:none}
+ .menu-links>a{gap:11px;padding:11px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+ .menu-hp,.menu-hp.buka .menu-head,.menu-hp.buka .menu-label,.menu-hp.buka .menu-links>a,
+ .menu-hp.buka .menu-admin a,.menu-hp.buka .menu-cta,.menu-hp.buka .menu-foot{animation:none;transition:none}
+ .burger,.burger .b-line,.menu-links>a,.menu-links>a::before,.m-panah,.menu-admin a,.menu-cta,.menu-close{transition:none}
+ .menu-links>a:hover::before{transform:translateX(-120%)}
+}
 </style>
 </head>
 <body class="hero-cta-visible">
 
 <header><div class="wrap bar">
 <a class="brand" href="#atas"><img decoding="async" src="img/logo-gold.webp" alt="Lhandz Rental Car"></a>
-<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menuHp" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</div><nav class="menu-hp" id="menuHp" hidden aria-label="Menu"><div class="wrap menu-in"><a href="#armada" style="--d:0.045s"><span class="m-no">01</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l2-6h12l2 6M3 16h18v3h-2M3 19h2M9 19h6"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span><span class="m-tx"><b>Armada &amp; Tarif</b><small>21 armada mulai Rp350rb/tanggal</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cek" style="--d:0.090s"><span class="m-no">02</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg></span><span class="m-tx"><b>Cek Ketersediaan</b><small>Unit siap di tanggal pilihanmu</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#kenali" style="--d:0.135s"><span class="m-no">03</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span class="m-tx"><b>Kenali Rental Kami</b><small>Kenalan dengan Lhandz</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cara-booking" style="--d:0.180s"><span class="m-no">04</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="m-tx"><b>Cara Booking</b><small>3 langkah, langsung WhatsApp</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#surat" style="--d:0.225s"><span class="m-no">05</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="m-tx"><b>Surat Bookingan</b><small>Isi sendiri, unduh PDF/gambar</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#area-layanan" style="--d:0.270s"><span class="m-no">06</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="m-tx"><b>Area Layanan</b><small>Bandung, Jabar & sekitarnya</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#syarat" style="--d:0.315s"><span class="m-no">07</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="m-tx"><b>Syarat &amp; FAQ</b><small>Ketentuan sewa & tanya jawab</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#lokasi" style="--d:0.360s"><span class="m-no">08</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 17.5V6.5M8 8.5h8"/></svg></span><span class="m-tx"><b>Lokasi &amp; Kontak</b><small>Cinambo, Bandung · buka 24 jam</small></span><span class="m-panah" aria-hidden="true">›</span></a><button type="button" class="menu-cta" id="menuBooking">Booking Sekarang</button></div></nav></header>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menuHp" aria-label="Buka menu"><span class="b-line" aria-hidden="true"></span><span class="b-line" aria-hidden="true"></span><span class="b-line" aria-hidden="true"></span></button>
+</div><nav class="menu-hp" id="menuHp" hidden aria-label="Menu"><div class="wrap menu-in"><div class="menu-head" style="--d:0s"><div><p class="menu-eyebrow">Menu · Lhandz Rental Car</p><h2>Mau ke mana<br><em>hari ini?</em></h2><p class="menu-sub"><b>22 armada</b> di Bandung &amp; Jawa Barat · buka 24 jam</p></div><button type="button" class="menu-close" id="menuClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Tutup</button></div><p class="menu-label" style="--d:.03s">Jelajahi</p><div class="menu-links"><a href="#armada" style="--d:0.045s"><span class="m-no">01</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l2-6h12l2 6M3 16h18v3h-2M3 19h2M9 19h6"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span><span class="m-tx"><b>Armada &amp; Tarif</b><small>22 armada mulai Rp350rb/tanggal</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cek" style="--d:0.090s"><span class="m-no">02</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg></span><span class="m-tx"><b>Cek Ketersediaan</b><small>Unit siap di tanggal pilihanmu</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#kenali" style="--d:0.135s"><span class="m-no">03</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span class="m-tx"><b>Kenali Rental Kami</b><small>Kenalan dengan Lhandz</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cara-booking" style="--d:0.180s"><span class="m-no">04</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="m-tx"><b>Cara Booking</b><small>3 langkah, langsung WhatsApp</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#surat" style="--d:0.225s"><span class="m-no">05</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="m-tx"><b>Surat Bookingan</b><small>Isi sendiri, unduh PDF/gambar</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#area-layanan" style="--d:0.270s"><span class="m-no">06</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="m-tx"><b>Area Layanan</b><small>Bandung, Jabar & sekitarnya</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#syarat" style="--d:0.315s"><span class="m-no">07</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="m-tx"><b>Syarat &amp; FAQ</b><small>Ketentuan sewa & tanya jawab</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#lokasi" style="--d:0.360s"><span class="m-no">08</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 17.5V6.5M8 8.5h8"/></svg></span><span class="m-tx"><b>Lokasi &amp; Kontak</b><small>Cinambo, Bandung · buka 24 jam</small></span><span class="m-panah" aria-hidden="true">›</span></a></div><p class="menu-label" style="--d:.40s">Chat Admin</p><div class="menu-admin"><a href="https://wa.me/6285724605592" target="_blank" rel="noopener" style="--d:.44s"><span class="ma-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Admin 1</span><span class="ma-no">0857-2460-5592</span><span class="ma-wa">Chat WhatsApp</span></a><a href="https://wa.me/6289505163928" target="_blank" rel="noopener" style="--d:.48s"><span class="ma-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Admin 2</span><span class="ma-no">0895-0516-3928</span><span class="ma-wa">Chat WhatsApp</span></a></div><button type="button" class="menu-cta" id="menuBooking" style="--d:.52s">Booking Sekarang<span class="m-cta-panah" aria-hidden="true">›</span></button><p class="menu-foot" style="--d:.56s">Cinambo, Bandung · tarif per tanggal, final dikonfirmasi admin</p></div></nav></header>
 
 <main id="atas">
 <div class="hero"><div class="wrap hero-in">
@@ -1919,14 +2035,20 @@ function salin(teks, statusEl){
 $('copyBtn').addEventListener('click', function(){ salin(pesan(null), $('copyStatus')); });
 $('copyTiktok').addEventListener('click', function(){ salin('@lhandzrentalcar', $('tiktokStatus')); });
 
-var menuTerbuka=false;
-function aturMenu(buka,balik){var m=$('menuHp'),t=$('burger');menuTerbuka=buka;m.hidden=!buka;
-document.body.classList.toggle('menu-open',buka);t.setAttribute('aria-expanded',buka);
-t.setAttribute('aria-label',buka?'Tutup menu':'Buka menu');
-if(buka){m.classList.remove('buka');void m.offsetWidth;m.classList.add('buka');m.querySelector('a').focus()}
-else{m.classList.remove('buka');if(balik)t.focus()}}
-$('burger').addEventListener('click',function(){aturMenu(!menuTerbuka)});
-document.querySelectorAll('#menuHp a').forEach(function(a){a.addEventListener('click',function(){aturMenu(false)})});
+var menuTerbuka=false,menuTimer=null;
+function aturMenu(buka,balik){var m=$('menuHp'),t=$('burger');menuTerbuka=buka;
+t.setAttribute('aria-expanded',buka);t.setAttribute('aria-label',buka?'Tutup menu':'Buka menu');
+if(menuTimer){clearTimeout(menuTimer);menuTimer=null}
+if(buka){m.hidden=false;m.classList.remove('tutup');document.body.classList.add('menu-open');
+requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('buka')})});
+m.querySelector('.menu-links a').focus()}
+else{document.body.classList.remove('menu-open');m.classList.remove('buka');m.classList.add('tutup');
+var jeda=matchMedia('(prefers-reduced-motion:reduce)').matches?0:210;
+menuTimer=setTimeout(function(){m.hidden=true;m.classList.remove('tutup');menuTimer=null},jeda);
+if(balik)t.focus()}}
+$('burger').addEventListener('click',function(){aturMenu(!menuTerbuka,!menuTerbuka)});
+$('menuClose').addEventListener('click',function(){aturMenu(false,true)});
+document.querySelectorAll('#menuHp .menu-links a').forEach(function(a){a.addEventListener('click',function(){aturMenu(false)})});
 $('menuHp').addEventListener('click',function(e){if(e.target===this)aturMenu(false,true)});
 document.addEventListener('keydown',function(e){if(!menuTerbuka)return;
 if(e.key==='Escape')return aturMenu(false,true);if(e.key!=='Tab')return;
@@ -1935,9 +2057,9 @@ if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
 else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
 $('menuBooking').addEventListener('click',function(){aturMenu(false);bukaPanel(null,false,$('burger'))});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)
-document.querySelectorAll('#menuHp a').forEach(function(a){
+document.querySelectorAll('#menuHp .menu-links>a').forEach(function(a){
 a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-a.style.transform='perspective(700px) rotateY('+(x*4.4)+'deg) rotateX('+(-y*4.4)+'deg)';
+a.style.transform='perspective(800px) rotateY('+(x*5)+'deg) rotateX('+(-y*5)+'deg) translateY(-2px)';
 });
 a.addEventListener('pointerleave',function(){a.style.transform=''})});
 /* Panel bawah pilihan admin: satu tempat untuk semua Booking WhatsApp.
