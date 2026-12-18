@@ -200,12 +200,8 @@ section.white{background:var(--white)}
    sama — atap, roda, dan hidung tidak pernah terpotong. */
 .car .photo-btn{flex:none;aspect-ratio:16/10;background:#1a1c21;isolation:isolate}
 .car .photo-btn::after{content:"";display:block;padding-top:62.5%}
-.car .photo-btn::before{content:"";position:absolute;inset:-20px;z-index:0;
-  background-position:center;background-size:cover;filter:blur(18px) saturate(.92);
-  background-image:var(--bg);transform:scale(1.08);opacity:.62;transition:opacity .25s ease}
 .car .photo-btn img{position:absolute;z-index:1;inset:8px;width:calc(100% - 16px);
   height:calc(100% - 16px);object-fit:contain;object-position:center;display:block;border-radius:12px}
-@media(hover:hover){.car .photo-btn:hover::before{opacity:.82}}
 .foto-count{position:absolute;z-index:2;right:12px;bottom:12px;background:rgba(11,11,13,.84);
   color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;pointer-events:none}
 .car-body{padding:18px 20px 14px;display:flex;flex-direction:column;flex:1}
@@ -573,7 +569,7 @@ dialog#lightbox{background:var(--card);border:1px solid var(--line)}
   -webkit-overflow-scrolling:touch;padding:2px;margin:-2px}
 .filters::-webkit-scrollbar{display:none}
 .filters .chip{min-height:44px;flex:none;background:transparent}
-.filter-pill{background:var(--gold);transition:left .3s cubic-bezier(.16,1,.3,1),width .3s cubic-bezier(.16,1,.3,1),opacity .2s}
+.filter-pill{background:var(--gold)}
 .filters .chip[aria-pressed="true"]{color:var(--on-gold)}
 .filters .chip[aria-pressed="true"] b{color:var(--on-gold);opacity:.65}
 .sort-harga{display:flex;align-items:center;gap:10px;margin:0;justify-content:flex-end}
@@ -608,9 +604,6 @@ dialog#lightbox{background:var(--card);border:1px solid var(--line)}
 .estimasi-link:hover{color:var(--gold)}
 .fleet-cta{background:linear-gradient(145deg,#1C1A15,#141416 62%);
   border:1px solid rgba(214,179,106,.30);border-radius:18px}
-@keyframes kartuMasuk{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.car.masuk{animation:kartuMasuk .32s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms)}
-.anim-masuk{animation:kartuMasuk .34s cubic-bezier(.16,1,.3,1) backwards;animation-delay:var(--d,0ms)}
 
 /* kenali rental kami */
 .kenali-grid{display:grid;gap:28px;align-items:start}
@@ -692,11 +685,10 @@ footer nav a{min-height:44px;display:inline-flex;align-items:center}
   border-top:1px solid rgba(214,179,106,.35);border-radius:22px 22px 0 0;
   padding:10px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   box-shadow:0 -24px 64px rgba(0,0,0,.6);animation:panelNaik .32s cubic-bezier(.16,1,.3,1)}
-@keyframes panelNaik{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(min-width:640px){.panel-booking{left:50%;right:auto;transform:translateX(-50%);
   width:min(460px,calc(100vw - 32px));border:1px solid rgba(214,179,106,.35);border-radius:22px;
   bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  @keyframes panelNaik{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}}
+}
 .panel-gagang{width:44px;height:5px;border-radius:999px;background:#34343A;margin:2px auto 14px}
 .panel-kepala{display:flex;align-items:flex-start;gap:14px}
 .panel-kepala>div{flex:1;min-width:0}
@@ -741,18 +733,11 @@ h1{font-size:36px;letter-spacing:-.035em}
 @media(min-width:640px) and (max-width:1023px){h1{font-size:48px}}
 @media(min-width:1024px){h1{font-size:58px}}
 .hero-visual{perspective:1200px}
-.hero-visual::before{content:"";position:absolute;z-index:0;left:4%;right:4%;top:6%;bottom:-4%;
-  background:radial-gradient(58% 62% at 50% 52%,rgba(214,179,106,.42),rgba(214,179,106,.10) 58%,transparent 76%);
-  filter:blur(34px);pointer-events:none;
-  animation:pendaran 5.5s ease-in-out infinite alternate}
-@keyframes pendaran{from{opacity:.55;transform:scale(.965)}to{opacity:1;transform:scale(1.035)}}
 .hero-photo{position:relative;z-index:1;transform-style:preserve-3d;
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .35s cubic-bezier(.16,1,.3,1);
   box-shadow:0 34px 74px rgba(0,0,0,.66),0 18px 44px rgba(214,179,106,.14),0 0 0 1px rgba(214,179,106,.22)}
-.hero-photo img{filter:saturate(1.06) contrast(1.05);
-  animation:sinematik 1.5s cubic-bezier(.16,1,.3,1) backwards}
-@keyframes sinematik{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero-photo img{filter:saturate(1.06) contrast(1.05)}
 .hero-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(11,11,13,.20),transparent 30%,transparent 68%,rgba(11,11,13,.42)),
   linear-gradient(90deg,rgba(214,179,106,.10),transparent 22%,transparent 82%,rgba(11,11,13,.16))}
@@ -779,10 +764,9 @@ dialog.panel-booking[open]{animation:panelNaik .32s cubic-bezier(.16,1,.3,1)}
 
 /* ===== Audit Astra 6.3: foto ringan, kartu ringkas, booking cepat ===== */
 .hero-photo img{animation:sinematik .9s cubic-bezier(.16,1,.3,1) backwards}
-@keyframes sinematik{from{transform:scale(1.04)}to{transform:scale(1)}}
+@keyframes sinematik{from{transform:scale(1.05)}to{transform:scale(1.02)}}
 .hero-visual figcaption{display:flex}
 @media(max-width:759px){
-  .hero-visual::before{animation:none;opacity:.72}
   .hero-visual figcaption{padding:9px 20px 0;align-items:center;gap:10px}
   .hero-visual figcaption b{font-size:13.5px}
   #heroCapSub{display:none}
@@ -792,7 +776,6 @@ dialog.panel-booking[open]{animation:panelNaik .32s cubic-bezier(.16,1,.3,1)}
 }
 /* foto kartu WebP 960x600 (16:10), dasar foto di baseline yang sama,
    blur latarnya sudah menyatu di file — tidak ada blur CSS per kartu */
-.car .photo-btn::before{display:none}
 .car .photo-btn img{inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
 .spek-teks{color:var(--muted);font-size:13.5px;font-weight:600;margin:7px 0 16px}
 .price{margin-top:auto}
@@ -848,7 +831,6 @@ h1 em{color:var(--gold);
    (-1..1), --sp dari scroll; tiap lapisan bergerak beda jarak. */
 .hero-visual{--px:0;--py:0;--sp:0px;transform:none;isolation:isolate;
   margin:0 -6px;padding:34px 12px 0}
-.hero-visual::before{display:none}
 .stage-back{position:absolute;inset:0;z-index:0;pointer-events:none}
 .stage-arch{position:absolute;left:7%;right:7%;top:0;bottom:52px;
   border:1px solid rgba(214,179,106,.40);border-bottom:0;
@@ -870,7 +852,7 @@ h1 em{color:var(--gold);
   transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;
   box-shadow:0 38px 70px rgba(0,0,0,.68),0 14px 34px rgba(214,179,106,.13),
     0 0 0 1px rgba(214,179,106,.30)}
-.hero-photo img{transform:translate3d(calc(var(--px) * -9px),calc(var(--py) * -6px),0) scale(1.07);
+.hero-photo img{transform:translate3d(calc(var(--px) * -9px),calc(var(--py) * -6px),0) scale(1.02);
   transition:transform .3s cubic-bezier(.16,1,.3,1)}
 .hero-photo::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(420px 240px at calc(50% + var(--px) * 38%) calc(18% + var(--py) * 22%),
@@ -899,9 +881,9 @@ h1 em{color:var(--gold);
   background:#0E0E10;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.marquee-track{display:flex;width:max-content;animation:marqueeJalan 46s linear infinite}
+.marquee-track{display:flex;width:max-content}
 .marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marqueeJalan{to{transform:translateX(-50%)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.marquee-track{animation:lh-marquee 4s ease-out 1 forwards}@keyframes lh-marquee{from{transform:translateX(0)}to{transform:translateX(-32px)}}}
 .marquee-group{display:flex;flex:none}
 .marquee-group span{display:inline-flex;align-items:center;gap:26px;padding:15px 26px 15px 0;
   font-size:15px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
@@ -913,7 +895,7 @@ h1 em{color:var(--gold);
 
 /* judul bagian lebih tegas, satu garis emas pendek */
 .sec-head h2,.info-grid h2{font-size:31px;letter-spacing:-.04em;line-height:1.05}
-.sec-head h2::after,.info-grid h2::after{content:"";display:block;width:46px;height:3px;
+.sec-head h2::after,.info-grid h2::after{content:"";display:block;width:46px;height:2px;
   border-radius:99px;margin-top:13px;
   background:linear-gradient(90deg,var(--gold),rgba(214,179,106,.15))}
 @media(min-width:760px){.sec-head h2{font-size:42px}.info-grid h2{font-size:34px}}
@@ -937,9 +919,7 @@ h1 em{color:var(--gold);
 .btn-gold:hover{background:linear-gradient(180deg,#EDD096,#DFBE78 58%,#D2AE65)}
 .btn-gold:active{transform:translateY(1px)}
 .filter-pill{box-shadow:0 6px 18px rgba(214,179,106,.22)}
-@keyframes kartuMasuk{from{opacity:0;transform:translateY(18px) scale(.988)}to{opacity:1;transform:none}}
-.car.masuk{animation:kartuMasuk .48s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms)}
-.anim-masuk{animation:kartuMasuk .58s cubic-bezier(.16,1,.3,1) backwards;animation-delay:var(--d,0ms)}
+.anim-masuk{animation:lh-in .34s cubic-bezier(.16,1,.3,1) backwards;animation-delay:var(--d,0ms)}
 
 /* bagian yang masih biasa ikut naik kelas, tanpa mengubah isinya */
 .langkah li,.service,.loc-card,.kontak-card,.contoh,.card,.booking-bar,.surat-strip{
@@ -964,15 +944,58 @@ h1 em{color:var(--gold);
 /* panel booking naik lebih elegan, isinya menyusul bertahap */
 dialog.panel-booking[open]{animation:panelNaik .48s cubic-bezier(.16,1,.3,1)}
 dialog.panel-booking::backdrop,dialog#lightbox::backdrop{animation:fadein .3s ease}
-@keyframes panelNaik{from{opacity:0;transform:translateY(38px) scale(.992)}to{opacity:1;transform:none}}
+@keyframes panelNaik{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(min-width:640px){
-  @keyframes panelNaik{from{opacity:0;transform:translate(-50%,30px) scale(.992)}
+  @keyframes panelNaik{from{opacity:0;transform:translate(-50%,12px)}
     to{opacity:1;transform:translate(-50%,0)}}
 }
-.panel-booking[open] .panel-kepala{animation:masuk .42s cubic-bezier(.16,1,.3,1) .05s backwards}
-.panel-booking[open] .panel-fields{animation:masuk .42s cubic-bezier(.16,1,.3,1) .11s backwards}
-.panel-booking[open] .panel-est{animation:masuk .42s cubic-bezier(.16,1,.3,1) .17s backwards}
-.panel-booking[open] .panel-admin{animation:masuk .42s cubic-bezier(.16,1,.3,1) .23s backwards}
+/* Poles Astra 6.3 */
+@media screen{
+:root{--lh-ease:cubic-bezier(.16,1,.3,1)}
+#heroPhoto img{object-position:50% 58%}
+#heroCta{min-height:54px;border-radius:14px}
+.car-cta{min-height:48px;border-radius:12px}
+.hero-action{animation:none}
+.hero-price>span,#heroPriceLabel{color:#E8E1D3;font-weight:600}
+#heroPrice,#heroPriceValue,.car .price b,#panelEstTotal{font-variant-numeric:tabular-nums}
+#heroPriceValue{color:#D6B36A;white-space:nowrap}
+.hero-visual figcaption{flex-wrap:wrap;gap:6px 10px}
+.hero-visual figcaption .from{margin-inline-start:auto}
+#panelBooking[open]{animation-duration:240ms;animation-timing-function:var(--lh-ease);max-height:90dvh;overflow-y:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#panelBooking[open]>*,#panelBooking[open] .panel-admin{animation:none;opacity:1}
+#panelBooking::backdrop{background:rgba(0,0,0,.64);backdrop-filter:none;-webkit-backdrop-filter:none}
+#fleet .car.anim-masuk:not(.tilting){animation:lh-in 340ms var(--lh-ease) min(var(--d,0ms),60ms) backwards}
+@keyframes lh-in{from{opacity:.82;translate:0 8px}to{opacity:1;translate:0 0}}
+#heroCta,.car-cta,#sendWaPanel{transition:scale 150ms var(--lh-ease),background-color 150ms}
+#heroCta:active,.car-cta:active,#sendWaPanel:active{scale:.985;transform:none;transition-duration:90ms}
+:is(.btn,.chip,.photo-btn,.panel-admin,#chatFab):focus-visible{outline:2px solid #F5D89A;outline-offset:3px}
+#fleet .photo-btn:focus-visible{outline-offset:-4px}
+.hero-points{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:8px;padding-block:4px;border-block:1px solid rgba(214,179,106,.18);white-space:normal}
+.hero-points li{font-size:13px;line-height:1.45;color:#DDD8CE}
+.hero-points svg{color:#D6B36A}
+#fleet .car{border-radius:18px;border-color:rgba(214,179,106,.14);box-shadow:inset 0 1px 0 #ffffff0d,0 10px 24px #0005;transition:border-color 160ms,transform 180ms var(--lh-ease)}
+#fleet .car:focus-within{border-color:#D6B36A}
+#fleet .photo-btn::after{content:"";position:absolute;inset:auto 0 0;padding:0;pointer-events:none;height:1px;background:linear-gradient(90deg,transparent,#D6B36A80,transparent)}
+.filter-pill{transition:none}
+@media(hover:hover) and (pointer:fine){#fleet .car:hover{border-color:#D6B36A66}}
+@media(hover:none),(pointer:coarse){
+.marquee-track{animation:none!important}
+#fleet .car.anim-masuk{animation-delay:0ms!important}
+#fleet .car,#fleet .photo-btn img{transform:none!important}
+.hero-visual{--sp:0px!important;animation:none}
+#heroPhoto{transform:none!important}
+#heroPhoto img{animation:none;transform:scale(1.02)!important}
+}
+@media(prefers-reduced-motion:reduce){
+.hero-visual{--sp:0px!important}
+#heroPhoto,#heroPhoto img,#fleet .car,#fleet .photo-btn img{transform:none!important}
+#heroCta,.car-cta,#sendWaPanel{scale:1!important;transform:none!important}
+}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+.hero-visual.lh-ready::after{content:"";position:absolute;pointer-events:none;z-index:3;left:22%;top:var(--lh-top,34px);width:28%;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#FFE4A8,transparent);animation:lh-light 700ms cubic-bezier(.22,.61,.36,1) 100ms 1}
+@keyframes lh-light{0%{opacity:0;transform:translateX(0)}35%{opacity:.75}100%{opacity:0;transform:translateX(100%)}}
+}
 @media print{.marquee{display:none!important}}
 
 @media(prefers-reduced-motion:reduce){
@@ -1502,7 +1525,20 @@ var UNITS = [{"id": "avanza-tss", "name": "Toyota Avanza TSS MT / AT", "title": 
 var ADMIN = ['6285724605592','6289505163928'];
 var MULAI = 350000;
 var state = {durasi:1, sopir:''};
-var GERAK_KURANG = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lhReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+var lhFine = window.matchMedia('(hover:hover) and (pointer:fine)');
+var GERAK_KURANG = lhReduce.matches;
+function lhBersihGerak(){
+  Array.prototype.forEach.call(document.querySelectorAll('.car'), function(c){
+    c.classList.remove('tilting','anim-masuk','masuk'); c.style.transform='';
+    c.style.removeProperty('--mx'); c.style.removeProperty('--my');
+  });
+  var hv=document.querySelector('.hero-visual');
+  if(hv){ hv.style.setProperty('--sp','0px'); hv.style.setProperty('--px','0'); hv.style.setProperty('--py','0'); }
+  var hp=$('heroPhoto'); if(hp){ hp.style.setProperty('--rx','0deg'); hp.style.setProperty('--ry','0deg'); }
+}
+if(lhReduce.addEventListener) lhReduce.addEventListener('change', function(e){ GERAK_KURANG=e.matches; if(e.matches) lhBersihGerak(); });
+if(lhFine.addEventListener) lhFine.addEventListener('change', function(e){ if(!e.matches) lhBersihGerak(); });
 function $(id){return document.getElementById(id)}
 function rp(n){return 'Rp' + n.toLocaleString('id-ID')}
 function tarifPerTanggal(u){return rp(u.tarif) + '/tanggal' + (u.plusDriver ? ' + Driver' : '')}
@@ -1613,7 +1649,7 @@ function render(){
 
 function keBooking(catatan){
   if(catatan){ $('pickedNote').textContent = catatan; $('pickedNote').hidden = false; }
-  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+  document.getElementById('booking').scrollIntoView({behavior:GERAK_KURANG?'instant':'smooth'});
 }
 function pilihUnit(id){
   var u = unitById(id); if(!u) return;
@@ -1648,7 +1684,7 @@ function posisiKartu(){
 }
 function setFilter(f, diam, tahanPilihan, posisiAwal){
   var fleetEl = $('fleet');
-  var anim = !diam && !GERAK_KURANG && !!fleetEl;
+  var anim = !diam && !GERAK_KURANG && lhFine.matches && !!fleetEl;
   var posisiLama = anim ? (posisiAwal || posisiKartu()) : {};
   var tinggiLama = anim ? fleetEl.offsetHeight : 0;
   var aktif = null;
@@ -1661,6 +1697,7 @@ function setFilter(f, diam, tahanPilihan, posisiAwal){
   Array.prototype.forEach.call(document.querySelectorAll('.car'), function(c){
     var tampil = f === 'semua' || c.getAttribute('data-cat') === f;
     c.hidden = !tampil;
+    if(c.getAnimations) c.getAnimations().forEach(function(a){ a.cancel(); });
     c.classList.remove('masuk','anim-masuk','tilting');
     c.style.transform = ''; c.style.transition = ''; c.style.zIndex = '';
     if(tampil){ tampilList.push(c); n++; }
@@ -1677,7 +1714,7 @@ function setFilter(f, diam, tahanPilihan, posisiAwal){
       fleetEl.style.height = tinggiLama + 'px';
       fleetEl.style.overflow = 'hidden';
       void fleetEl.offsetWidth;
-      fleetEl.style.transition = 'height .5s cubic-bezier(.16,1,.3,1)';
+      fleetEl.style.transition = 'height .18s cubic-bezier(.16,1,.3,1)';
       fleetEl.style.height = tinggiBaru + 'px';
     }
     tampilList.forEach(function(c, i){
@@ -1689,19 +1726,15 @@ function setFilter(f, diam, tahanPilihan, posisiAwal){
           c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
           c.style.zIndex = '2';
           void c.offsetWidth;
-          c.style.transition = 'transform .55s cubic-bezier(.16,1,.3,1)';
+          c.style.transition = 'transform .18s cubic-bezier(.16,1,.3,1)';
           c.style.transform = '';
         }
-      } else {
-        c.style.setProperty('--d', Math.min(i, 8) * 45 + 'ms');
-        c.classList.add('masuk');
-        c.addEventListener('animationend', function(){ c.classList.remove('masuk'); }, {once:true});
       }
     });
     filterTimer = setTimeout(function(){
       fleetEl.style.height = ''; fleetEl.style.overflow = ''; fleetEl.style.transition = '';
       tampilList.forEach(function(c){ c.style.transition = ''; c.style.zIndex = ''; });
-    }, 600);
+    }, 220);
   }
   $('fleetCount').textContent = f === 'semua' ? n + ' armada · tarif per tanggal terbuka'
     : n + ' armada ' + NAMA_FILTER[f];
@@ -1724,7 +1757,7 @@ $('sortHarga').addEventListener('change', function(){
     if(mode === 'mahal') return (+b.getAttribute('data-harga') - +a.getAttribute('data-harga')) || (+a.getAttribute('data-urut') - +b.getAttribute('data-urut'));
     return +a.getAttribute('data-urut') - +b.getAttribute('data-urut');
   });
-  var posisiAwal = GERAK_KURANG ? null : posisiKartu();
+  var posisiAwal = (GERAK_KURANG || !lhFine.matches) ? null : posisiKartu();
   kartu.forEach(function(c){ fleet.insertBefore(c, cta); });
   var f = document.querySelector('[data-filter][aria-pressed="true"]');
   setFilter(f ? f.getAttribute('data-filter') : 'semua', false,
@@ -1734,7 +1767,7 @@ $('sortHarga').addEventListener('change', function(){
 /* Sentuhan 3D native: lapisan hero bergeser beda jarak saat scroll,
    kartu armada miring ringan mengikuti jari maupun kursor — kilau
    emasnya mengikuti titik sentuh. Tanpa library, scroll tidak ditahan. */
-if(!GERAK_KURANG){
+if(!GERAK_KURANG && lhFine.matches){
   var visualHero = document.querySelector('.hero-visual');
   if(visualHero){
     var menunggu = false;
@@ -1743,20 +1776,21 @@ if(!GERAK_KURANG){
       requestAnimationFrame(function(){
         menunggu = false;
         var y = Math.min(window.scrollY || 0, 700);
-        visualHero.style.setProperty('--sp', Math.min(y * 0.022, 15).toFixed(1) + 'px');
+        visualHero.style.setProperty('--sp', Math.min(y * 0.022, 6).toFixed(1) + 'px');
       });
     }, {passive:true});
   }
   Array.prototype.forEach.call(document.querySelectorAll('.car'), function(card){
     function miring(e){
+      if(e.pointerType !== 'mouse' || GERAK_KURANG || !lhFine.matches) return;
       var r = card.getBoundingClientRect();
       var x = Math.max(-.5, Math.min(.5, (e.clientX - r.left) / r.width - .5));
       var y = Math.max(-.5, Math.min(.5, (e.clientY - r.top) / r.height - .5));
       card.classList.add('tilting');
       card.style.setProperty('--mx', ((x + .5) * 100).toFixed(1) + '%');
       card.style.setProperty('--my', ((y + .5) * 100).toFixed(1) + '%');
-      card.style.transform = 'perspective(1100px) rotateY(' + (x * 4.5).toFixed(2) +
-        'deg) rotateX(' + (-y * 3.5).toFixed(2) + 'deg) translateY(-3px)';
+      card.style.transform = 'perspective(1100px) rotateY(' + (x * 3).toFixed(2) +
+        'deg) rotateX(' + (-y * 2).toFixed(2) + 'deg) translateY(-2px)';
     }
     function lurus(){ card.classList.remove('tilting'); card.style.transform = ''; }
     card.addEventListener('pointermove', miring, {passive:true});
@@ -1799,11 +1833,11 @@ $('bookingBar').addEventListener('submit', function(e){
   var n = $('bbNeed').value;
   if(['city','keluarga','premium','minibus','bus'].indexOf(n) > -1){
     setFilter(n); render();
-    document.getElementById('armada').scrollIntoView({behavior:'smooth'});
+    document.getElementById('armada').scrollIntoView({behavior:GERAK_KURANG?'instant':'smooth'});
   } else if(n === 'bandara' || n === 'wisata'){
     $('fLayanan').value = n === 'bandara' ? 'Jemput bandara / drop bandara' : 'Paket wisata';
     setFilter('semua', false, true); render(); keBooking();
-  } else { setFilter('semua'); render(); document.getElementById('armada').scrollIntoView({behavior:'smooth'}); }
+  } else { setFilter('semua'); render(); document.getElementById('armada').scrollIntoView({behavior:GERAK_KURANG?'instant':'smooth'}); }
 });
 
 /* formulir */
@@ -1999,15 +2033,17 @@ if(!GERAK_KURANG && 'IntersectionObserver' in window){
       if(e.isIntersecting){
         var el = e.target; pengamat.unobserve(el);
         el.classList.add('anim-masuk');
-        el.addEventListener('animationend', function(){ el.classList.remove('anim-masuk'); }, {once:true});
+        var bersih = function(){ el.classList.remove('anim-masuk'); };
+        el.addEventListener('animationend', bersih, {once:true});
+        el.addEventListener('animationcancel', bersih, {once:true});
       }
     });
-  }, {threshold:.05});
+  }, {threshold:.08, rootMargin:'0px 0px -16px 0px'});
   Array.prototype.forEach.call(document.querySelectorAll(
     '.car,.fleet-cta,.langkah li,.service,.kenali-foto button,.contoh,.card,.loc-card,.kontak-card,.sec-head'),
     function(el, i){
       if(el.getBoundingClientRect().top > window.innerHeight){
-        el.style.setProperty('--d', (i % 3) * 75 + 'ms');
+        el.style.setProperty('--d', (i % 3) * 30 + 'ms');
         pengamat.observe(el);
       }
     });
@@ -2016,16 +2052,17 @@ if(!GERAK_KURANG && 'IntersectionObserver' in window){
    isi foto, dan cincin lantai bergerak beda jarak mengikuti jari
    atau kursor, lalu kembali sendiri. Ketuk foto tetap membuka
    foto besarnya; scroll halaman tidak pernah ditahan. */
-if(!GERAK_KURANG && document.querySelector('.hero-visual') && $('heroPhoto')){
+if(!GERAK_KURANG && lhFine.matches && document.querySelector('.hero-visual') && $('heroPhoto')){
   var panggung = document.querySelector('.hero-visual'), hpFoto = $('heroPhoto');
   function panggungGerak(e){
+    if(e.pointerType !== 'mouse' || GERAK_KURANG || !lhFine.matches) return;
     var r = panggung.getBoundingClientRect();
     var x = Math.max(-.5, Math.min(.5, (e.clientX - r.left) / r.width - .5));
     var y = Math.max(-.5, Math.min(.5, (e.clientY - r.top) / r.height - .5));
     panggung.style.setProperty('--px', (x * 2).toFixed(3));
     panggung.style.setProperty('--py', (y * 2).toFixed(3));
-    hpFoto.style.setProperty('--ry', (x * 5.5).toFixed(2) + 'deg');
-    hpFoto.style.setProperty('--rx', (-y * 4).toFixed(2) + 'deg');
+    hpFoto.style.setProperty('--ry', (x * 3).toFixed(2) + 'deg');
+    hpFoto.style.setProperty('--rx', (-y * 2).toFixed(2) + 'deg');
   }
   function panggungLurus(){
     panggung.style.setProperty('--px','0'); panggung.style.setProperty('--py','0');
@@ -2037,6 +2074,27 @@ if(!GERAK_KURANG && document.querySelector('.hero-visual') && $('heroPhoto')){
   panggung.addEventListener('pointercancel', panggungLurus);
   panggung.addEventListener('pointerup', function(e){ if(e.pointerType !== 'mouse') panggungLurus(); });
 }
+/* kilau emas sekali jalan di bingkai Zenix */
+(function(){
+  var img = document.querySelector('#heroPhoto img');
+  if(!img || GERAK_KURANG) return;
+  function light(){
+    if(!img.naturalWidth || GERAK_KURANG || document.hidden) return;
+    var photo = img.closest('#heroPhoto'), stage = img.closest('.hero-visual');
+    if(!stage || photo.offsetParent !== stage || photo.getBoundingClientRect().bottom < 0) return;
+    stage.style.setProperty('--lh-top', photo.offsetTop + 'px');
+    stage.classList.add('lh-ready');
+    function end(e){
+      if(e.animationName !== 'lh-light') return;
+      stage.classList.remove('lh-ready');
+      stage.removeEventListener('animationend', end);
+      stage.removeEventListener('animationcancel', end);
+    }
+    stage.addEventListener('animationend', end);
+    stage.addEventListener('animationcancel', end);
+  }
+  if(img.complete) light(); else img.addEventListener('load', light, {once:true});
+})();
 /* angka harga hero naik sekali saat halaman dibuka */
 if(!GERAK_KURANG && $('heroPrice')){
   var hp = $('heroPrice'), hpMulai = null;
