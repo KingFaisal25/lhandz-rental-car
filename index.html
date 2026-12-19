@@ -1179,6 +1179,86 @@ input:focus,select:focus,textarea:focus{border-color:#D6B36A;outline:none;box-sh
 
 /* bersih mobile: satu tombol melayang chatbot; marquee nama mobil jalan */
 @media(max-width:899px){.filter-bar{position:static}}
+
+/* area layanan interaktif: kartu klik, peta berpindah, animasi halus */
+#area-layanan .sec-head{margin-bottom:22px}
+.area-layout{display:grid;gap:16px;align-items:start}
+.area-cards{display:grid;gap:12px}
+.area-card{position:relative;display:block;width:100%;text-align:left;cursor:pointer;
+  background:linear-gradient(150deg,#171719,#121214);border:1px solid var(--line);
+  border-radius:20px;padding:20px 20px 18px;color:var(--text);font:inherit;
+  overflow:hidden;isolation:isolate;
+  transition:border-color .45s var(--lh-ease),transform .45s var(--lh-ease),box-shadow .45s var(--lh-ease),background .45s var(--lh-ease)}
+.area-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;
+  background:radial-gradient(420px 200px at 12% 0%,rgba(214,179,106,.20),transparent 65%);
+  transition:opacity .5s var(--lh-ease)}
+.area-card::after{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:99px;
+  background:linear-gradient(180deg,#F3D98B,#D6B36A);transform:scaleY(0);transform-origin:top;
+  transition:transform .5s var(--lh-ease)}
+.area-card:hover{transform:translateY(-3px);border-color:rgba(214,179,106,.45)}
+.area-card:focus-visible{outline:none;border-color:#D6B36A;box-shadow:0 0 0 3px rgba(214,179,106,.28)}
+.area-card.aktif{border-color:rgba(214,179,106,.75);background:linear-gradient(150deg,#1D1A12,#141311);
+  box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 0 0 1px rgba(214,179,106,.25)}
+.area-card.aktif::before{opacity:1}
+.area-card.aktif::after{transform:scaleY(1)}
+.area-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.area-no{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8E8E96;transition:color .4s}
+.area-card.aktif .area-no{color:#D6B36A}
+.area-ik{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;
+  background:#101012;border:1px solid var(--line);color:#B9AC8A;
+  transition:color .4s,border-color .4s,transform .45s var(--lh-ease)}
+.area-ik svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.area-card.aktif .area-ik{color:#F3D98B;border-color:rgba(214,179,106,.6);transform:translateY(-2px) scale(1.05)}
+.area-card h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.area-card p{margin:0;color:var(--muted);line-height:1.65;font-size:14.5px}
+.area-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+  padding-top:13px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:800;color:#B9AC8A}
+.area-meta .lihat{display:inline-flex;align-items:center;gap:7px;color:#D6B36A}
+.area-meta .lihat i{font-style:normal;display:inline-block;transition:transform .45s var(--lh-ease)}
+.area-card:hover .area-meta .lihat i,.area-card.aktif .area-meta .lihat i{transform:translateX(4px)}
+.area-dot{width:8px;height:8px;border-radius:50%;background:#3A3A3E;flex:none;transition:background .4s,box-shadow .4s}
+.area-card.aktif .area-dot{background:#D6B36A;box-shadow:0 0 0 5px rgba(214,179,106,.16)}
+.peta-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(214,179,106,.35);
+  background:#101012;box-shadow:0 24px 60px rgba(0,0,0,.36)}
+.peta-area{margin:0;border:0;border-radius:0;box-shadow:none;position:relative;background:#101012}
+.peta-area iframe{width:100%;height:330px;border:0;display:block;opacity:1;transition:opacity .45s var(--lh-ease)}
+.peta-wrap.memuat .peta-area iframe{opacity:.35}
+.peta-badge{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  max-width:calc(100% - 28px);background:rgba(11,11,13,.86);backdrop-filter:blur(8px);
+  border:1px solid rgba(214,179,106,.5);color:#F3D98B;border-radius:999px;padding:8px 14px;
+  font-size:13px;font-weight:800;line-height:1.3;pointer-events:none}
+.peta-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#D6B36A;flex:none;
+  box-shadow:0 0 0 4px rgba(214,179,106,.18)}
+.peta-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:16px 18px;background:linear-gradient(150deg,#171719,#121214);border-top:1px solid var(--line)}
+.peta-bar b{display:block;font-size:16px;letter-spacing:-.01em}
+.peta-bar small{display:block;color:var(--muted);margin-top:3px;line-height:1.5;font-size:13px}
+.peta-bar .btn{flex:none;transition:transform .35s var(--lh-ease),box-shadow .35s var(--lh-ease)}
+.peta-bar .btn:hover{transform:translateY(-2px)}
+.area-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.area-chips button{background:#171719;color:#D6B36A;border:1px solid rgba(214,179,106,.45);
+  border-radius:999px;padding:9px 15px;font:inherit;font-weight:800;font-size:13.5px;line-height:1.25;cursor:pointer;
+  transition:background .35s,color .35s,border-color .35s,transform .35s var(--lh-ease)}
+.area-chips button:hover{transform:translateY(-2px);border-color:rgba(214,179,106,.8)}
+.area-chips button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(214,179,106,.3)}
+.area-chips button.aktif{background:#D6B36A;color:#1A1407;border-color:#D6B36A}
+#area-layanan .note{margin-top:16px}
+@media(min-width:900px){
+  .area-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+  .peta-wrap{position:sticky;top:92px}
+  .peta-area iframe{height:492px}
+}
+@media(max-width:899px){
+  .area-card{padding:18px}
+  .peta-area iframe{height:310px}
+  .peta-bar .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .area-card,.area-card::before,.area-card::after,.area-ik,.area-meta .lihat i,
+  .peta-area iframe,.area-chips button,.peta-bar .btn{transition:none}
+  .area-card:hover,.area-chips button:hover,.peta-bar .btn:hover{transform:none}
+}
+
 </style>
 </head>
 <body class="hero-cta-visible">
@@ -1640,16 +1720,41 @@ input:focus,select:focus,textarea:focus{border-color:#D6B36A;outline:none;box-sh
 </div></section>
 
 <section id="area-layanan"><div class="wrap">
-<div class="sec-head"><div><h2>Rental Mobil Bandung Timur, Bandung Selatan &amp; Jawa Barat</h2><p>Basis kami di Cinambo, Bandung Timur. Sampaikan titik jemput dan tujuanmu — admin mengonfirmasi unit, antar-jemput, dan tarif final sebelum booking.</p></div></div>
-<div class="area-grid">
-<article class="area-card"><h3>Bandung Timur</h3><p>Lhandz Rental Car berada di Anggrek Residen, Cinambo, dekat Ujungberung. Untuk kebutuhan dari Cinambo, Ujungberung, Cibiru, dan sekitarnya, titik ambil atau antar unit dapat dibicarakan dengan admin.</p></article>
-<article class="area-card"><h3>Bandung &amp; Bandung Selatan</h3><p>Booking juga dapat diajukan untuk perjalanan di Kota Bandung dan Bandung Selatan, baik city tour, urusan keluarga, maupun rombongan. Ketersediaan dan titik jemput dikonfirmasi berdasarkan tanggal dan unit pilihan.</p></article>
-<article class="area-card"><h3>Perjalanan Jawa Barat</h3><p>Untuk wisata atau perjalanan keluar kota di Jawa Barat, pilih unit sesuai jumlah penumpang — dari mobil keluarga, Hiace dan Elf Long, sampai bus pariwisata. Rute, durasi, dan biaya perjalanan disepakati di awal.</p></article>
+<div class="sec-head"><div><h2>Rental Mobil Bandung Timur, Bandung Selatan &amp; Jawa Barat</h2><p>Basis kami di Cinambo, Bandung Timur. Ketuk area di bawah untuk melihatnya di peta — sampaikan titik jemput dan tujuanmu, admin mengonfirmasi unit, antar-jemput, dan tarif final sebelum booking.</p></div></div>
+<div class="area-layout">
+<div class="area-cards" role="group" aria-label="Pilih area layanan">
+<button type="button" class="area-card aktif" aria-pressed="true" data-area="Bandung Timur" data-badge="Basis kami · Cinambo, Bandung Timur" data-q="Anggrek Residen Blok A No. 3, Jl. Rumah Sakit Ujungberung, Sukamulya, Cinambo, Bandung" data-z="15" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Bandung Timur (Cinambo/Ujungberung/Cibiru).">
+<span class="area-top"><span class="area-no">01</span><span class="area-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><h3>Bandung Timur</h3></span>
+<p>Lhandz Rental Car berada di Anggrek Residen, Cinambo, dekat Ujungberung. Untuk kebutuhan dari Cinambo, Ujungberung, Cibiru, dan sekitarnya, titik ambil atau antar unit dapat dibicarakan dengan admin.</p>
+<span class="area-meta"><span>Cinambo · Ujungberung · Cibiru</span><span class="lihat">Lihat di peta <i aria-hidden="true">→</i></span><span class="area-dot" aria-hidden="true"></span></span>
+</button>
+<button type="button" class="area-card" aria-pressed="false" data-area="Bandung &amp; Bandung Selatan" data-badge="Area layanan · Bandung &amp; Bandung Selatan" data-q="Bandung Selatan, Kota Bandung, Jawa Barat" data-z="12" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Bandung / Bandung Selatan.">
+<span class="area-top"><span class="area-no">02</span><span class="area-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l5-3v14M9 20V6l6-2v16M15 20v-9l5 3v6"/><path d="M2.5 20h19"/></svg></span><h3>Bandung &amp; Bandung Selatan</h3></span>
+<p>Booking juga dapat diajukan untuk perjalanan di Kota Bandung dan Bandung Selatan, baik city tour, urusan keluarga, maupun rombongan. Ketersediaan dan titik jemput dikonfirmasi berdasarkan tanggal dan unit pilihan.</p>
+<span class="area-meta"><span>City tour · keluarga · rombongan</span><span class="lihat">Lihat di peta <i aria-hidden="true">→</i></span><span class="area-dot" aria-hidden="true"></span></span>
+</button>
+<button type="button" class="area-card" aria-pressed="false" data-area="Perjalanan Jawa Barat" data-badge="Area layanan · perjalanan Jawa Barat" data-q="Jawa Barat" data-z="8" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk perjalanan ke Jawa Barat.">
+<span class="area-top"><span class="area-no">03</span><span class="area-ik" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.5h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8" stroke-dasharray="3 3"/></svg></span><h3>Perjalanan Jawa Barat</h3></span>
+<p>Untuk wisata atau perjalanan keluar kota di Jawa Barat, pilih unit sesuai jumlah penumpang — dari mobil keluarga, Hiace dan Elf Long, sampai bus pariwisata. Rute, durasi, dan biaya perjalanan disepakati di awal.</p>
+<span class="area-meta"><span>Wisata · luar kota · rombongan</span><span class="lihat">Lihat di peta <i aria-hidden="true">→</i></span><span class="area-dot" aria-hidden="true"></span></span>
+</button>
 </div>
-
-<div class="peta-area"><iframe title="Peta Lhandz Rental Car Cinambo Bandung" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Anggrek%20Residen%20Blok%20A%20No.%203%2C%20Jl.%20Rumah%20Sakit%20Ujungberung%2C%20Sukamulya%2C%20Cinambo%2C%20Bandung&output=embed"></iframe></div>
-<div class="area-chips"><span>Cinambo</span><span>Ujungberung</span><span>Cibiru</span><span>Bandung Timur</span><span>Bandung Selatan</span><span>Jawa Barat</span></div>
-<p class="note" style="margin-top:16px">Lihat <a href="#armada">pilihan armada dan tarif per tanggal</a>, lalu <a href="#booking">isi formulir booking</a> atau hubungi admin di <a href="#lokasi">lokasi dan kontak</a>.</p>
+<div>
+<div class="peta-wrap" id="petaWrap">
+<div class="peta-area"><span class="peta-badge" id="petaBadge">Basis kami · Cinambo, Bandung Timur</span><iframe id="petaFrame" title="Peta Lhandz Rental Car Cinambo Bandung" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Anggrek%20Residen%20Blok%20A%20No.%203%2C%20Jl.%20Rumah%20Sakit%20Ujungberung%2C%20Sukamulya%2C%20Cinambo%2C%20Bandung&amp;z=15&amp;output=embed"></iframe></div>
+<div class="peta-bar"><div><b id="petaNama">Bandung Timur</b><small id="petaStatus" role="status">Peta menampilkan basis kami di Cinambo. Titik jemput/antar dan tarif final dikonfirmasi admin.</small></div><a class="btn btn-gold" id="petaWa" target="_blank" rel="noopener" href="https://wa.me/6285724605592?text=Halo%20Lhandz%2C%20saya%20mau%20tanya%20rental%20mobil%20untuk%20area%20Bandung%20Timur%20(Cinambo%2FUjungberung%2FCibiru).">Tanya Area Ini via WhatsApp</a></div>
+</div>
+<div class="area-chips" role="group" aria-label="Lihat titik area di peta">
+<button type="button" class="aktif" aria-pressed="true" data-area="Cinambo" data-induk="Bandung Timur" data-badge="Basis kami · Cinambo, Bandung Timur" data-q="Anggrek Residen Blok A No. 3, Jl. Rumah Sakit Ujungberung, Sukamulya, Cinambo, Bandung" data-z="15" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Cinambo, Bandung Timur.">Cinambo</button>
+<button type="button" aria-pressed="false" data-area="Ujungberung" data-induk="Bandung Timur" data-badge="Area layanan · Ujungberung" data-q="Ujungberung, Kota Bandung, Jawa Barat" data-z="14" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Ujungberung.">Ujungberung</button>
+<button type="button" aria-pressed="false" data-area="Cibiru" data-induk="Bandung Timur" data-badge="Area layanan · Cibiru" data-q="Cibiru, Kota Bandung, Jawa Barat" data-z="14" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Cibiru.">Cibiru</button>
+<button type="button" aria-pressed="false" data-area="Bandung Timur" data-induk="Bandung Timur" data-badge="Area layanan · Bandung Timur" data-q="Bandung Timur, Kota Bandung, Jawa Barat" data-z="12" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Bandung Timur.">Bandung Timur</button>
+<button type="button" aria-pressed="false" data-area="Bandung Selatan" data-induk="Bandung &amp; Bandung Selatan" data-badge="Area layanan · Bandung Selatan" data-q="Bandung Selatan, Kota Bandung, Jawa Barat" data-z="12" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk area Bandung Selatan.">Bandung Selatan</button>
+<button type="button" aria-pressed="false" data-area="Jawa Barat" data-induk="Perjalanan Jawa Barat" data-badge="Area layanan · perjalanan Jawa Barat" data-q="Jawa Barat" data-z="8" data-wa="Halo Lhandz, saya mau tanya rental mobil untuk perjalanan ke Jawa Barat.">Jawa Barat</button>
+</div>
+</div>
+</div>
+<p class="note">Lihat <a href="#armada">pilihan armada dan tarif per tanggal</a>, lalu <a href="#booking">isi formulir booking</a> atau hubungi admin di <a href="#lokasi">lokasi dan kontak</a>.</p>
 </div></section>
 
 <section id="lokasi" class="dark"><div class="wrap">
@@ -2789,6 +2894,39 @@ if(quick&&!quick.querySelector('[data-tanya="hitung"]')){
  btn.addEventListener('click',function(){var i=$('chatInput');i.value='Brio MT 3 tanggal berapa?';$('chatForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});
  quick.appendChild(btn);
 }
+})();
+</script>
+
+<script>
+/* area layanan interaktif: kartu/chip -> peta berpindah halus */
+(function(){
+  var wrap=document.getElementById('petaWrap'),frame=document.getElementById('petaFrame');
+  if(!wrap||!frame)return;
+  var badge=document.getElementById('petaBadge'),nama=document.getElementById('petaNama'),
+      status=document.getElementById('petaStatus'),wa=document.getElementById('petaWa');
+  var cards=[].slice.call(document.querySelectorAll('.area-card'));
+  var chips=[].slice.call(document.querySelectorAll('.area-chips button'));
+  frame.addEventListener('load',function(){wrap.classList.remove('memuat')});
+  function pilih(el){
+    var q=el.getAttribute('data-q'),z=el.getAttribute('data-z')||'13';
+    var src='https://www.google.com/maps?q='+encodeURIComponent(q)+'&z='+z+'&output=embed';
+    if(frame.getAttribute('src')!==src){wrap.classList.add('memuat');frame.setAttribute('src',src)}
+    var induk=el.getAttribute('data-induk')||el.getAttribute('data-area');
+    cards.forEach(function(c){
+      var on=c.getAttribute('data-area')===induk;
+      c.classList.toggle('aktif',on);c.setAttribute('aria-pressed',on?'true':'false');
+    });
+    chips.forEach(function(c){
+      var on=c===el;
+      c.classList.toggle('aktif',on);c.setAttribute('aria-pressed',on?'true':'false');
+    });
+    badge.textContent=el.getAttribute('data-badge');
+    nama.textContent=el.getAttribute('data-area');
+    status.textContent='Peta menampilkan '+el.getAttribute('data-area')+'. Titik jemput/antar dan tarif final dikonfirmasi admin.';
+    frame.title='Peta area layanan Lhandz Rental Car — '+el.getAttribute('data-area');
+    wa.href='https://wa.me/6285724605592?text='+encodeURIComponent(el.getAttribute('data-wa'));
+  }
+  cards.concat(chips).forEach(function(el){el.addEventListener('click',function(){pilih(el)})});
 })();
 </script>
 </body>
