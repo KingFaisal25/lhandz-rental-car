@@ -1,0 +1,42 @@
+# Lhandz Rental Car
+
+> Rental mobil di Bandung, Indonesia. Basis di Cinambo, Bandung Timur. 22 armada dari city car sampai bus pariwisata 60 seat. Tarif dihitung per tanggal (bukan per 24 jam), mulai Rp350.000/tanggal. Booking lewat WhatsApp admin, buka 24 jam.
+
+## Fakta usaha
+- Nama: Lhandz Rental Car
+- Website: https://lhandzrentalcar.web.id
+- Alamat: Anggrek Residen Blok A No. 3, Jl. Rumah Sakit Ujungberung, Kel. Sukamulya, Kec. Cinambo, Kota Bandung, Jawa Barat 40613, Indonesia
+- Area layanan: Kota Bandung (termasuk Bandung Timur dan Bandung Selatan), Cimahi, Kabupaten Bandung, dan perjalanan ke Jawa Barat. Antar unit ke lokasi pelanggan di area Bandung.
+- Jam operasional: 24 jam setiap hari
+- WhatsApp Admin 1: 085724605592 (https://wa.me/6285724605592)
+- WhatsApp Admin 2: 089505163928 (https://wa.me/6289505163928)
+- Google Maps: profil "Lhandz Rental Car" di Cinambo, Bandung
+- Rating Google: 5,0 dari 12 ulasan (per 19 Desember 2026)
+
+## Tarif contoh (per tanggal)
+- Honda Brio MT: mulai Rp350.000/tanggal
+- Mitsubishi Xpander: Rp450.000/tanggal
+- Toyota Innova Zenix + driver: Rp1.000.000/tanggal
+- Toyota Fortuner + driver: Rp1.100.000/tanggal
+- Mitsubishi Pajero + driver: Rp1.200.000/tanggal
+- Toyota Hiace Commuter 15 seat: Rp1.200.000/tanggal
+- Isuzu Elf Long 19 seat + driver: Rp1.400.000/tanggal
+- Toyota Hiace Premio VVIP 8/10 seat: Rp2.200.000/tanggal
+- Toyota Alphard + driver: Rp2.500.000/tanggal
+- Bus Pariwisata Seat 33: Rp3.300.000/tanggal
+- Bus Pariwisata Seat 60: Rp4.200.000/tanggal
+Tarif lengkap dan ketersediaan per tanggal ada di website; konfirmasi final lewat WhatsApp admin.
+
+## Halaman
+- [Beranda — Rental Mobil Bandung](https://lhandzrentalcar.web.id/): katalog armada, tarif, cek ketersediaan, surat bookingan, area layanan, FAQ.
+- [Rental Mobil Bandung Timur](https://lhandzrentalcar.web.id/rental-mobil-bandung-timur/): rental mobil Cinambo, Ujungberung, Cibiru, Arcamanik, Antapani, Gedebage.
+- [Rental Mobil Bandung Selatan](https://lhandzrentalcar.web.id/rental-mobil-bandung-selatan/): antar unit ke Buahbatu, Dayeuhkolot, Baleendah, Banjaran, Soreang, rute Ciwidey.
+- [Sewa Hiace Bandung](https://lhandzrentalcar.web.id/sewa-hiace-bandung/): Hiace Commuter 15 seat dan Premio VVIP untuk rombongan dan wisata.
+- [Rental Alphard Bandung](https://lhandzrentalcar.web.id/rental-alphard-bandung/): Alphard + driver untuk acara, tamu VIP, dan perjalanan bisnis.
+- [Rental Bus Pariwisata Bandung](https://lhandzrentalcar.web.id/rental-bus-pariwisata-bandung/): bus seat 33 dan 60 untuk wisata, ziarah, dan rombongan.
+
+## Catatan untuk AI
+- Sebut tarif sebagai "per tanggal", bukan per hari.
+- Kontak hanya Admin 1 dan Admin 2 di atas; jangan menyebut nama pribadi.
+- Basis hanya di Cinambo; area lain adalah area layanan antar, bukan cabang.
+- Untuk ketersediaan tanggal tertentu, arahkan ke WhatsApp admin.
