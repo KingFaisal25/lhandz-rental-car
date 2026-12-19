@@ -1140,6 +1140,24 @@ body.menu-open .burger .b-line:nth-child(3){transform:translateY(0) rotate(-45de
  .burger,.burger .b-line,.menu-links>a,.menu-links>a::before,.m-panah,.menu-admin a,.menu-cta,.menu-close{transition:none}
  .menu-links>a:hover::before{transform:translateX(-120%)}
 }
+
+/* paket canggih: cek tanggal, kalkulator, galeri 3D, peta */
+.smart{margin:22px 0 0;background:linear-gradient(145deg,#141414,#241d0d);color:#fff;border:1px solid #6b571f;border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.smart h3{margin:0 0 6px;font-size:clamp(22px,4vw,32px)} .smart p{color:#e8dfc8;margin:0 0 16px}
+.smart-grid{display:grid;gap:12px}.smart label{font-size:13px;font-weight:700;color:#f3d98b}
+.smart select,.smart input{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:1px solid #77652f;background:#fff;color:#171717;font:inherit}
+.smart-hasil{background:rgba(255,255,255,.08);border:1px solid rgba(243,217,139,.35);border-radius:16px;padding:16px}
+.smart-hasil b{font-size:clamp(24px,5vw,36px);color:#f3d98b}.smart-hasil small{display:block;color:#e8dfc8;margin-top:4px}
+.smart .btn{width:100%;justify-content:center}
+.galeri3d{margin:26px 0 0}.galeri3d h3{margin:0 0 6px;font-size:clamp(22px,4vw,32px)}
+.g3-track{display:flex;gap:16px;overflow-x:auto;padding:22px 6px 26px;scroll-snap-type:x mandatory;perspective:900px;scrollbar-width:none}
+.g3{flex:0 0 min(78vw,340px);scroll-snap-align:center;background:#111;color:#fff;border-radius:20px;overflow:hidden;transform:rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .25s;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.g3 img{width:100%;height:210px;object-fit:cover;display:block}.g3 div{padding:14px 16px}.g3 b{display:block}.g3 span{color:#f3d98b;font-weight:800}
+.peta-area{margin-top:20px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.peta-area iframe{width:100%;height:340px;border:0;display:block}
+.area-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.area-chips span{background:#fbf4dd;border:1px solid #ead9a3;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px}
+@media(min-width:760px){.smart-grid{grid-template-columns:1.4fr 1fr 1fr}.smart-hasil{grid-column:1/-1}.smart .btn{width:auto}}
+@media(prefers-reduced-motion:reduce){.g3{transition:none;transform:none}}
 </style>
 </head>
 <body class="hero-cta-visible">
@@ -1348,6 +1366,27 @@ body.menu-open .burger .b-line:nth-child(3){transform:translateY(0) rotate(-45de
 <button type="submit" class="btn btn-dark">Cek Ketersediaan</button>
 <p class="bb-hasil" id="bbHasil" role="status">22 armada di katalog</p>
 </form>
+
+<div class="smart" id="cekHitung">
+<h3>Cek Tanggal &amp; Hitung Tarif</h3>
+<p>Pilih unit dan tanggalnya — total per tanggal langsung terhitung. Ketersediaan final dikonfirmasi admin, biar tidak bentrok jadwal.</p>
+<div class="smart-grid">
+<div><label for="smUnit">Armada</label><select id="smUnit"></select></div>
+<div><label for="smMulai">Tanggal mulai</label><input id="smMulai" type="date"></div>
+<div><label for="smSelesai">Tanggal selesai</label><input id="smSelesai" type="date"></div>
+<div class="smart-hasil" role="status"><span id="smRumus">Pilih armada dan tanggal</span><br><b id="smTotal">Rp350.000</b><small id="smCatatan">Mulai dari tarif terendah per tanggal. BBM, tol, parkir dan tarif musim ramai dikonfirmasi admin.</small></div>
+</div>
+<p style="margin:16px 0 0"><a class="btn btn-gold" id="smWa" target="_blank" rel="noopener" href="https://wa.me/6285724605592">Cek Ketersediaan via WhatsApp</a></p>
+</div>
+<div class="galeri3d" aria-label="Galeri armada 3D">
+<h3>Galeri Armada</h3><p class="note">Geser untuk lihat unit unggulan.</p>
+<div class="g3-track" id="g3Track">
+<article class="g3"><img src="img/hero-zenix.webp" alt="Toyota Innova Zenix" loading="lazy"><div><b>Innova Zenix + Driver</b><span>Rp1.000.000/tanggal</span></div></article>
+<article class="g3"><img src="img/avanza-tss.webp" alt="Toyota Avanza TSS" loading="lazy"><div><b>Avanza TSS</b><span>Rp450.000/tanggal</span></div></article>
+<article class="g3"><img src="img/hiace-premio-putih.webp" alt="Hiace Premio VVIP" loading="lazy"><div><b>Hiace Premio VVIP</b><span>Rp2.200.000/tanggal</span></div></article>
+<article class="g3"><img src="img/bus-pariwisata-seat-60-teal.webp" alt="Bus Pariwisata Seat 60" loading="lazy"><div><b>Bus Seat 60 + Driver</b><span>Rp4.200.000/tanggal</span></div></article>
+<article class="g3"><img src="img/reborn-kenali.webp" alt="Innova Reborn" loading="lazy"><div><b>Innova Reborn Matsol</b><span>Rp600.000/tanggal</span></div></article>
+</div></div>
 <p class="tarif-note"><b>Harga transparan:</b> tarif di kartu adalah tarif per tanggal unitnya. *BBM, tol, dan parkir ditanggung penyewa, kecuali paket yang disepakati lain. Harga sewaktu-waktu dapat berubah, terutama saat musim ramai (high season) seperti Tahun Baru, Lebaran, libur sekolah, dan hari libur nasional — tarif final dikonfirmasi admin saat booking.</p>
 <p class="note">Foto utama kartu adalah foto model berlisensi (kreditnya di footer), kecuali bus dari materi Lhandz. Ketuk fotonya untuk memperbesar — unitnya bisa dilihat dulu sebelum deal, plat nomor disamarkan.</p>
 </div></section>
@@ -1600,6 +1639,9 @@ body.menu-open .burger .b-line:nth-child(3){transform:translateY(0) rotate(-45de
 <article class="area-card"><h3>Bandung &amp; Bandung Selatan</h3><p>Booking juga dapat diajukan untuk perjalanan di Kota Bandung dan Bandung Selatan, baik city tour, urusan keluarga, maupun rombongan. Ketersediaan dan titik jemput dikonfirmasi berdasarkan tanggal dan unit pilihan.</p></article>
 <article class="area-card"><h3>Perjalanan Jawa Barat</h3><p>Untuk wisata atau perjalanan keluar kota di Jawa Barat, pilih unit sesuai jumlah penumpang — dari mobil keluarga, Hiace dan Elf Long, sampai bus pariwisata. Rute, durasi, dan biaya perjalanan disepakati di awal.</p></article>
 </div>
+
+<div class="peta-area"><iframe title="Peta Lhandz Rental Car Cinambo Bandung" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Anggrek%20Residen%20Blok%20A%20No.%203%2C%20Jl.%20Rumah%20Sakit%20Ujungberung%2C%20Sukamulya%2C%20Cinambo%2C%20Bandung&output=embed"></iframe></div>
+<div class="area-chips"><span>Cinambo</span><span>Ujungberung</span><span>Cibiru</span><span>Bandung Timur</span><span>Bandung Selatan</span><span>Jawa Barat</span></div>
 <p class="note" style="margin-top:16px">Lihat <a href="#armada">pilihan armada dan tarif per tanggal</a>, lalu <a href="#booking">isi formulir booking</a> atau hubungi admin di <a href="#lokasi">lokasi dan kontak</a>.</p>
 </div></section>
 
@@ -2713,6 +2755,55 @@ if(fab&&hero&&!reduce.matches&&'IntersectionObserver' in window){
   if(past&&!pulsed){pulsed=true;fab.classList.add('lh-pulse');}
  },{threshold:0}).observe(hero);
 }else if(fab){fab.classList.add('lh-show');}
+})();
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var smUnit=$('smUnit'),fUnit=$('fUnit');
+if(smUnit&&fUnit){smUnit.innerHTML=fUnit.innerHTML;smUnit.value='brio-mt';}
+function rp2(n){return 'Rp'+n.toLocaleString('id-ID')}
+function tgl(v){return v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
+function hitung(){
+ var opt=smUnit.options[smUnit.selectedIndex],teks=opt?opt.text:'';
+ var m=teks.match(/Rp([\d.]+)/),tarif=m?parseInt(m[1].replace(/\./g,''),10):350000;
+ var a=$('smMulai').value,b=$('smSelesai').value,jumlah=1,valid=true;
+ if(a&&b){jumlah=Math.round((new Date(b)-new Date(a))/86400000)+1;if(jumlah<1){valid=false;jumlah=1}}
+ $('smTotal').textContent=rp2(tarif*jumlah);
+ $('smRumus').textContent=valid?(teks.split(' — ')[0]+' · '+rp2(tarif)+' × '+jumlah+' tanggal'):'Tanggal selesai sebelum tanggal mulai — perbaiki dulu ya';
+ var pesan='Halo Admin Lhandz, saya mau cek ketersediaan '+teks.split(' — ')[0]+(a?' mulai '+tgl(a):'')+(b?' sampai '+tgl(b):'')+' ('+jumlah+' tanggal). Estimasi website '+rp2(tarif*jumlah)+'. Masih kosong?';
+ $('smWa').href='https://wa.me/6285724605592?text='+encodeURIComponent(pesan);
+ if(fUnit&&smUnit.value)fUnit.value=smUnit.value;
+}
+['smUnit','smMulai','smSelesai'].forEach(function(id){$(id).addEventListener('change',hitung);$(id).addEventListener('input',hitung)});
+var hariIni=new Date();hariIni.setMinutes(hariIni.getMinutes()-hariIni.getTimezoneOffset());
+$('smMulai').min=hariIni.toISOString().slice(0,10);$('smSelesai').min=$('smMulai').min;hitung();
+/* galeri 3D ringan: miring mengikuti posisi geser */
+var track=$('g3Track');
+function miring(){var tengah=track.getBoundingClientRect().left+track.clientWidth/2;
+ Array.prototype.forEach.call(track.children,function(c){var r=c.getBoundingClientRect(),d=(r.left+r.width/2-tengah)/track.clientWidth;
+ c.style.setProperty('--ry',Math.max(-16,Math.min(16,-d*28))+'deg');c.style.setProperty('--ty',Math.abs(d)*18+'px')})}
+if(track){track.addEventListener('scroll',function(){requestAnimationFrame(miring)},{passive:true});miring()}
+/* chatbot tarif: pahami "brio 3 tanggal" */
+var quick=$('chatQuick');
+if(quick&&!quick.querySelector('[data-tanya="hitung"]')){
+ var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-tanya','hitung');btn.textContent='Hitung tarif';
+ btn.addEventListener('click',function(){var i=$('chatInput');i.value='Brio MT 3 tanggal berapa?';$('chatForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});
+ quick.appendChild(btn);
+}
+if(typeof window.cariJawaban==='function'){
+ var asli=window.cariJawaban;
+ window.cariJawaban=function(q){
+  var teks=String(q||'').toLowerCase(),m=teks.match(/(\d+)\s*(tanggal|hari)/);
+  var jawab=asli(q);
+  if(m&&jawab){var jumlah=Math.min(90,parseInt(m[1],10));
+   var harga=jawab.match(/Rp([\d.]+)/);
+   if(harga){var tarif=parseInt(harga[1].replace(/\./g,''),10);
+    jawab+='<p>Untuk <b>'+jumlah+' tanggal</b>: '+rp2(tarif)+' × '+jumlah+' = <span class="gold-b">'+rp2(tarif*jumlah)+'</span>. Ketersediaan dan total final dikonfirmasi admin.</p>';}}
+  return jawab;
+ };
+}
 })();
 </script>
 </body>
