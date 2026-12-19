@@ -1176,14 +1176,18 @@ input::placeholder,textarea::placeholder{color:#B9AC8A;opacity:1}
 .smart label{display:block}
 input:focus,select:focus,textarea:focus{border-color:#D6B36A;outline:none;box-shadow:0 0 0 3px rgba(214,179,106,.22)}
 
+
+/* bersih mobile: satu CTA, tanpa tombol melayang/marquee */
+@media(max-width:899px){.filter-bar{position:static}}
+.chat-fab,.chat-panel,.marquee{display:none!important}
 </style>
 </head>
-<body class="hero-cta-visible">
+<body>
 
 <header><div class="wrap bar">
 <a class="brand" href="#atas"><img decoding="async" src="img/logo-gold.webp" alt="Lhandz Rental Car"></a>
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menuHp" aria-label="Buka menu"><span class="b-line" aria-hidden="true"></span><span class="b-line" aria-hidden="true"></span><span class="b-line" aria-hidden="true"></span></button>
-</div><nav class="menu-hp" id="menuHp" hidden aria-label="Menu"><div class="wrap menu-in"><div class="menu-head" style="--d:0s"><div><p class="menu-eyebrow">Menu · Lhandz Rental Car</p><h2>Mau ke mana<br><em>hari ini?</em></h2><p class="menu-sub"><b>22 armada</b> di Bandung &amp; Jawa Barat · buka 24 jam</p></div><button type="button" class="menu-close" id="menuClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Tutup</button></div><p class="menu-label" style="--d:.03s">Jelajahi</p><div class="menu-links"><a href="#armada" style="--d:0.045s"><span class="m-no">01</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l2-6h12l2 6M3 16h18v3h-2M3 19h2M9 19h6"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span><span class="m-tx"><b>Armada &amp; Tarif</b><small>22 armada mulai Rp350rb/tanggal</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cek" style="--d:0.090s"><span class="m-no">02</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg></span><span class="m-tx"><b>Cek Ketersediaan</b><small>Unit siap di tanggal pilihanmu</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#kenali" style="--d:0.135s"><span class="m-no">03</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span class="m-tx"><b>Kenali Rental Kami</b><small>Kenalan dengan Lhandz</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cara-booking" style="--d:0.180s"><span class="m-no">04</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="m-tx"><b>Cara Booking</b><small>3 langkah, langsung WhatsApp</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#surat" style="--d:0.225s"><span class="m-no">05</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="m-tx"><b>Surat Bookingan</b><small>Isi sendiri, unduh PDF/gambar</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#area-layanan" style="--d:0.270s"><span class="m-no">06</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="m-tx"><b>Area Layanan</b><small>Bandung, Jabar & sekitarnya</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#syarat" style="--d:0.315s"><span class="m-no">07</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="m-tx"><b>Syarat &amp; FAQ</b><small>Ketentuan sewa & tanya jawab</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#lokasi" style="--d:0.360s"><span class="m-no">08</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 17.5V6.5M8 8.5h8"/></svg></span><span class="m-tx"><b>Lokasi &amp; Kontak</b><small>Cinambo, Bandung · buka 24 jam</small></span><span class="m-panah" aria-hidden="true">›</span></a></div><p class="menu-label" style="--d:.40s">Chat Admin</p><div class="menu-admin"><a href="https://wa.me/6285724605592" target="_blank" rel="noopener" style="--d:.44s"><span class="ma-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Admin 1</span><span class="ma-no">0857-2460-5592</span><span class="ma-wa">Chat WhatsApp</span></a><a href="https://wa.me/6289505163928" target="_blank" rel="noopener" style="--d:.48s"><span class="ma-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Admin 2</span><span class="ma-no">0895-0516-3928</span><span class="ma-wa">Chat WhatsApp</span></a></div><button type="button" class="menu-cta" id="menuBooking" style="--d:.52s">Booking Sekarang<span class="m-cta-panah" aria-hidden="true">›</span></button><p class="menu-foot" style="--d:.56s">Cinambo, Bandung · tarif per tanggal, final dikonfirmasi admin</p></div></nav></header>
+</div><nav class="menu-hp" id="menuHp" hidden aria-label="Menu"><div class="wrap menu-in"><div class="menu-head" style="--d:0s"><div><p class="menu-eyebrow">Menu · Lhandz Rental Car</p><h2>Mau ke mana<br><em>hari ini?</em></h2><p class="menu-sub"><b>22 armada</b> di Bandung &amp; Jawa Barat · buka 24 jam</p></div><button type="button" class="menu-close" id="menuClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Tutup</button></div><p class="menu-label" style="--d:.03s">Jelajahi</p><div class="menu-links"><a href="#armada" style="--d:0.045s"><span class="m-no">01</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16l2-6h12l2 6M3 16h18v3h-2M3 19h2M9 19h6"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span><span class="m-tx"><b>Armada &amp; Tarif</b><small>22 armada mulai Rp350rb/tanggal</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cek" style="--d:0.090s"><span class="m-no">02</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15.5l2.5 2.5 4.5-4.5"/></svg></span><span class="m-tx"><b>Cek Ketersediaan</b><small>Unit siap di tanggal pilihanmu</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#kenali" style="--d:0.135s"><span class="m-no">03</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span><span class="m-tx"><b>Kenali Rental Kami</b><small>Kenalan dengan Lhandz</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#cara-booking" style="--d:0.180s"><span class="m-no">04</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span><span class="m-tx"><b>Cara Booking</b><small>3 langkah, langsung WhatsApp</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#surat" style="--d:0.225s"><span class="m-no">05</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="m-tx"><b>Surat Bookingan</b><small>Isi sendiri, unduh PDF/gambar</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#area-layanan" style="--d:0.270s"><span class="m-no">06</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5-6-10a6 6 0 0 1 12 0c0 5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="m-tx"><b>Area Layanan</b><small>Bandung, Jabar & sekitarnya</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#syarat" style="--d:0.315s"><span class="m-no">07</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="m-tx"><b>Syarat &amp; FAQ</b><small>Ketentuan sewa & tanya jawab</small></span><span class="m-panah" aria-hidden="true">›</span></a><a href="#lokasi" style="--d:0.360s"><span class="m-no">08</span><span class="m-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5H6.5A2.5 2.5 0 0 0 4 20z"/><path d="M4 17.5V6.5M8 8.5h8"/></svg></span><span class="m-tx"><b>Lokasi &amp; Kontak</b><small>Cinambo, Bandung · buka 24 jam</small></span><span class="m-panah" aria-hidden="true">›</span></a></div><button type="button" class="menu-cta" id="menuBooking" style="--d:.52s">Booking Sekarang<span class="m-cta-panah" aria-hidden="true">›</span></button><p class="menu-foot" style="--d:.56s">Cinambo, Bandung · tarif per tanggal, final dikonfirmasi admin</p></div></nav></header>
 
 <main id="atas">
 <div class="hero"><div class="wrap hero-in">
@@ -1211,7 +1215,6 @@ input:focus,select:focus,textarea:focus{border-color:#D6B36A;outline:none;box-sh
 
 </div></div>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><div class="marquee-group"><span>Brio</span><span>Avanza</span><span>Mobilio</span><span>Xenia</span><span>Rush 2025</span><span>Xpander</span><span>Innova Zenix</span><span>Innova Reborn</span><span>Fortuner</span><span>Pajero Dakar</span><span>Alphard</span><span>Hiace Commuter</span><span>Premio VVIP</span><span>Elf Long 19 Seat</span><span>Bus 60 Seat</span></div><div class="marquee-group"><span>Brio</span><span>Avanza</span><span>Mobilio</span><span>Xenia</span><span>Rush 2025</span><span>Xpander</span><span>Innova Zenix</span><span>Innova Reborn</span><span>Fortuner</span><span>Pajero Dakar</span><span>Alphard</span><span>Hiace Commuter</span><span>Premio VVIP</span><span>Elf Long 19 Seat</span><span>Bus 60 Seat</span></div></div></div>
 
 <section id="armada"><div class="wrap">
 <div class="sec-head"><div><h2>Pilihan Armada</h2><p>Dua puluh dua pilihan dari city car sampai bus pariwisata 60 seat, tarifnya terbuka. Ketuk foto untuk memperbesar.</p></div></div>
@@ -1396,15 +1399,6 @@ input:focus,select:focus,textarea:focus{border-color:#D6B36A;outline:none;box-sh
 </div>
 <p style="margin:16px 0 0"><a class="btn btn-gold" id="smWa" target="_blank" rel="noopener" href="https://wa.me/6285724605592">Cek Ketersediaan via WhatsApp</a></p>
 </div>
-<div class="galeri3d" aria-label="Galeri armada 3D">
-<h3>Galeri Armada</h3><p class="note">Geser untuk lihat unit unggulan.</p>
-<div class="g3-track" id="g3Track">
-<article class="g3"><img src="img/hero-zenix.webp" alt="Toyota Innova Zenix" loading="lazy"><div><b>Innova Zenix + Driver</b><span>Rp1.000.000/tanggal</span></div></article>
-<article class="g3"><img src="img/avanza-tss.webp" alt="Toyota Avanza TSS" loading="lazy"><div><b>Avanza TSS</b><span>Rp450.000/tanggal</span></div></article>
-<article class="g3"><img src="img/hiace-premio-putih.webp" alt="Hiace Premio VVIP" loading="lazy"><div><b>Hiace Premio VVIP</b><span>Rp2.200.000/tanggal</span></div></article>
-<article class="g3"><img src="img/bus-pariwisata-seat-60-teal.webp" alt="Bus Pariwisata Seat 60" loading="lazy"><div><b>Bus Seat 60 + Driver</b><span>Rp4.200.000/tanggal</span></div></article>
-<article class="g3"><img src="img/reborn-kenali.webp" alt="Innova Reborn" loading="lazy"><div><b>Innova Reborn Matsol</b><span>Rp600.000/tanggal</span></div></article>
-</div></div>
 <p class="tarif-note"><b>Harga transparan:</b> tarif di kartu adalah tarif per tanggal unitnya. *BBM, tol, dan parkir ditanggung penyewa, kecuali paket yang disepakati lain. Harga sewaktu-waktu dapat berubah, terutama saat musim ramai (high season) seperti Tahun Baru, Lebaran, libur sekolah, dan hari libur nasional — tarif final dikonfirmasi admin saat booking.</p>
 <p class="note">Foto utama kartu adalah foto model berlisensi (kreditnya di footer), kecuali bus dari materi Lhandz. Ketuk fotonya untuk memperbesar — unitnya bisa dilihat dulu sebelum deal, plat nomor disamarkan.</p>
 </div></section>
@@ -1709,32 +1703,6 @@ input:focus,select:focus,textarea:focus{border-color:#D6B36A;outline:none;box-sh
 <a class="panel-admin" id="panelWa2" target="_blank" rel="noopener" href="https://wa.me/6289505163928"><span class="avatar">2</span><span class="panel-who"><b>Admin 2</b><small>0895-0516-3928</small></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a>
 <p class="panel-note">Jadwal kosong, tarif final, dan syarat sewa dikonfirmasi admin. Satu belum membalas, hubungi yang lain.</p>
 </dialog>
-
-<button type="button" class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel" aria-label="Bantuan: tanya Lhandz atau chat admin">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/></svg>
-<span class="chat-fab-teks">Tanya Lhandz</span></button>
-
-<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat Lhandz Rental Car" hidden>
-<div class="chat-head"><span class="avatar">L</span>
-<div><b>Asisten Lhandz</b><small>Jawaban cepat dari info website · tarif final dari admin</small></div>
-<button type="button" class="chat-close" id="chatClose" aria-label="Tutup chat">✕</button></div>
-<div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
-<div class="chat-quick" id="chatQuick" role="group" aria-label="Pertanyaan cepat">
-<button type="button" data-tanya="tarif">Tarif mobil</button>
-<button type="button" data-tanya="syarat">Syarat sewa</button>
-<button type="button" data-tanya="alamat">Alamat</button>
-<button type="button" data-tanya="booking">Cara booking</button>
-<button type="button" data-tanya="hiace-bus">Hiace / Bus</button>
-</div>
-<form class="chat-form" id="chatForm">
-<input id="chatInput" type="text" autocomplete="off" maxlength="200" placeholder="Tulis pertanyaanmu…" aria-label="Tulis pertanyaanmu">
-<button type="submit" class="chat-send" aria-label="Kirim pertanyaan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-</form>
-<div class="chat-wa">
-<a class="btn wa-main" id="chatWa1" target="_blank" rel="noopener" href="https://wa.me/6285724605592">WhatsApp Admin 1</a>
-<a class="btn wa-alt" id="chatWa2" target="_blank" rel="noopener" href="https://wa.me/6289505163928">Admin 2</a>
-</div>
-</div>
 
 <dialog id="lightbox" aria-labelledby="lbTitle">
 <div class="lb-head"><h3 id="lbTitle"></h3><span class="lb-count" id="lbCount"></span><button type="button" class="lb-close" id="lbClose" aria-label="Tutup">✕</button></div>
@@ -2213,18 +2181,6 @@ $('sendWaPanel').addEventListener('click', function(){
   bukaPanel(unitById($('fUnit').value), false, this);
 });
 
-/* Tombol melayang hanya muncul sesudah CTA hero lewat dari layar,
-   supaya layar pertama bersih: mobil, harga, satu CTA. */
-(function(){
-  var cta = $('heroCta');
-  if(!cta || !('IntersectionObserver' in window)){
-    document.body.classList.remove('hero-cta-visible'); return;
-  }
-  new IntersectionObserver(function(en){
-    document.body.classList.toggle('hero-cta-visible', en[0].isIntersecting);
-  }, {threshold:.2}).observe(cta);
-})();
-
 /* lightbox: semua foto unitnya dalam satu tempat */
 var lb = $('lightbox'), lbUnit = null, lbIdx = 0;
 function lbRender(){
@@ -2368,151 +2324,6 @@ if(!GERAK_KURANG && $('heroPrice')){
   }
   requestAnimationFrame(hpLangkah);
 }
-
-/* ---- chatbot: hanya data faktual website, sisanya diarahkan ke admin ---- */
-var JAWAB = {
-  tarif: '<p>Tarif Lhandz mulai <span class="gold-b">Rp350.000/tanggal</span>, 22 armada:</p><ul>' +
-    '<li>Brio MT <b>Rp350.000</b> · Brio AT, Avanza Grand MT, Mobilio MT, Xenia AT &amp; Xenia TSS <b>Rp400.000</b></li>' +
-    '<li>Avanza TSS MT/AT, Mobilio AT, Rush 2025 &amp; Xpander <b>Rp450.000</b> · Innova Reborn Matsol <b>Rp600.000</b></li>' +
-    '<li>Zenix + driver <b>Rp1.000.000</b> · Fortuner + driver <b>Rp1.100.000</b> · Pajero Dakar + driver <b>Rp1.200.000</b></li>' +
-    '<li>Hiace Commuter 15 seat <b>Rp1.200.000</b> · Elf Long 19 seat + driver <b>Rp1.400.000</b> · Premio VVIP 8/10 seat <b>Rp2.200.000</b> · Alphard + driver <b>Rp2.500.000</b></li>' +
-    '<li>Bus 33 seat + supir <b>Rp3.300.000</b> · Bus 60 seat + driver <b>Rp4.200.000</b></li></ul>' +
-    '<p>Semua per tanggal. Harga bisa berubah saat musim ramai (Tahun Baru, Lebaran, libur sekolah, hari libur nasional); tarif final dikonfirmasi admin.</p>',
-  syarat: '<p>Syarat umumnya:</p><ul>' +
-    '<li><b>KTP dan SIM A aktif</b> atas nama penyewa, diverifikasi sebelum unit diserahkan</li>' +
-    '<li><b>Deposit/jaminan</b> sesuai unit — besarannya dari admin</li>' +
-    '<li><b>DP</b> untuk mengunci jadwal, pelunasan sebelum berangkat</li>' +
-    '<li>BBM, tol, dan parkir ditanggung penyewa, kecuali paket yang disepakati lain</li>' +
-    '<li>Unit tidak boleh dipindahtangankan; keterlambatan ada biaya tambahan</li></ul>' +
-    '<p>Ketentuan finalnya dikonfirmasi admin saat booking.</p>',
-  alamat: '<p>Lhandz Rental Car ada di <b>Anggrek Residen Blok A No. 3, Jl. Rumah Sakit Ujungberung, Kel. Sukamulya, Kec. Cinambo, Bandung, Jawa Barat</b>.</p>' +
-    '<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Anggrek%20Residen%20Blok%20A%20No.%203%2C%20Jl.%20Rumah%20Sakit%20Ujungberung%2C%20Kel.%20Sukamulya%2C%20Kec.%20Cinambo%2C%20Bandung%2C%20Jawa%20Barat" target="_blank" rel="noopener">Buka di Google Maps</a> · titik ambil unit dan area antar dikonfirmasi admin.</p>',
-  booking: '<p>Cara booking-nya gampang:</p><ul>' +
-    '<li>Pilih armada atau layanan di halaman ini</li>' +
-    '<li>Isi tanggal mulai, jumlah tanggal, dan pilihan sopir/lepas kunci di formulir <a href="#booking">Booking</a></li>' +
-    '<li>Kirim pesan yang sudah tersusun otomatis ke WhatsApp admin</li></ul>' +
-    '<p>Admin lalu mengonfirmasi jadwal kosong, tarif final, dan syaratnya. Ada 2 admin — satu belum membalas, hubungi yang lain.</p>',
-  'hiace-bus': '<p><b>Hiace Commuter 15 seat</b> Rp1.200.000/tanggal · <b>Elf Long 19 seat</b> + driver Rp1.400.000/tanggal · <b>Premio VVIP 8 seat captain seat</b> (mobil + driver) dan <b>10 seat</b> masing-masing <span class="gold-b">Rp2.200.000/tanggal</span>.</p>' +
-    '<p><b>Bus Pariwisata Seat 33</b> + supir Rp3.300.000/tanggal, <b>Bus Pariwisata Seat 60</b> + driver Rp4.200.000/tanggal. Cocok untuk paket wisata &amp; city tour rombongan; jadwal kosongnya tanyakan ke admin.</p>',
-  sopir: '<p>Zenix, Fortuner, Pajero Dakar, Alphard, Elf Long 19 seat, Hiace Premio VVIP 8 seat, dan kedua bus sudah termasuk driver/supir. Unit lain bisa dibicarakan — <b>lepas kunci</b> setelah verifikasi data penyewa. Ketersediaan untuk unit pilihanmu dikonfirmasi admin.</p>',
-  lama: '<p>Bisa. Lhandz melayani <b>per tanggal, mingguan, bulanan, sampai tahunan</b>. Estimasi di website hitungan lurus dari tarif per tanggal, jadi tarif paketnya tetap dikonfirmasi admin.</p>',
-  layanan: '<p>Layanannya: paket wisata &amp; city tour Kota Bandung, sewa per tanggal, mingguan, bulanan, tahunan, jemput/drop bandara, dan travel family. Ketuk layanannya di bagian <a href="#layanan">Layanan</a>, formulir booking langsung terisi.</p>',
-  armada: '<p>Ada 22 armada: Brio AT/MT, Avanza TSS &amp; Grand, Mobilio AT/MT, Xenia Facelift &amp; TSS, Rush 2025, Xpander, Innova Zenix &amp; Reborn, Fortuner, Pajero Dakar, Alphard, Hiace Commuter, Elf Long 19 seat, Premio VVIP 8/10 seat, dan bus 33/60 seat. Foto dan tarifnya ada di bagian <a href="#armada">Armada</a>.</p>',
-  area: '<p>Basis Lhandz ada di <b>Cinambo, Bandung Timur</b>, dekat Ujungberung. Booking dapat diajukan untuk Bandung, Bandung Selatan, dan perjalanan Jawa Barat; titik jemput/antar, ketersediaan, dan tarif final dikonfirmasi admin. Detailnya ada di <a href="#area-layanan">Area Layanan</a>.</p>',
-  kontak: '<p>Admin 1: <b>0857-2460-5592</b> · Admin 2: <b>0895-0516-3928</b>. TikTok-nya <b>@lhandzrentalcar</b>. Tombol WhatsApp-nya ada di bawah panel ini.</p>',
-  belum: '<p>Yang itu belum ada di info website, jadi aku tidak mau mengarang. Tanyakan langsung ke admin lewat tombol WhatsApp di bawah — pertanyaanmu ikut terkirim.</p>'
-};
-JAWAB.tarif = '<p>Tarif Lhandz mulai <span class="gold-b">'+rp(MULAI)+'/tanggal</span>, '+TOTAL_ARMADA+' armada:</p><ul>' +
-  UNITS.map(function(u){return '<li>'+esc(u.name)+' <b>'+rp(u.tarif)+'</b></li>'}).join('') +
-  '</ul><p>Semua per tanggal. Harga bisa berubah saat musim ramai; tarif final dikonfirmasi admin. Tulis misalnya \'Brio MT 3 tanggal berapa?\' untuk hitungan totalnya.</p>';
-JAWAB.armada = '<p>Ada '+TOTAL_ARMADA+' armada: '+UNITS.map(function(u){return esc(u.name)}).join(', ')+'. Foto dan tarifnya ada di bagian <a href="#armada">Armada</a>.</p>';
-function jumlahTanggalDari(q){
-  var t=' '+q.toLowerCase()+' ';
-  var kata={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10};
-  var m=t.match(/(\d+)\s*(tanggal|hari|malam)/);
-  if(m) return Math.min(90,Math.max(1,parseInt(m[1],10)));
-  for(var k in kata){ if(t.indexOf(' '+k+' tanggal')>-1||t.indexOf(' '+k+' hari')>-1) return kata[k]; }
-  if(t.indexOf('seminggu')>-1||t.indexOf('sepekan')>-1) return 7;
-  if(t.indexOf('sebulan')>-1) return 30;
-  return 1;
-}
-function cariJawaban(q){
-  var t = ' ' + q.toLowerCase() + ' ';
-  function ada(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i]) > -1) return true; return false; }
-  var kunci = [['xpander','xpander'],['alphard','alphard'],['elf','elf-long'],['zenix','zenix'],['reborn','reborn'],['fortuner','fortuner'],['pajero','pajero'],['xenia','xenia'],
-    ['commuter','hiace-commuter'],['60','bus-60'],['33','bus-33'],['tss','avanza-tss'],['grand','avanza-grand']];
-  var jumlahTgl = jumlahTanggalDari(q);
-  function jawabUnit(u){
-    var hitung = jumlahTgl > 1
-      ? '<p>Untuk <b>' + jumlahTgl + ' tanggal</b>: ' + rp(u.tarif) + ' × ' + jumlahTgl + ' = <span class="gold-b">' + rp(u.tarif*jumlahTgl) + '</span>.</p>' : '';
-    return '<p><b>' + esc(u.name) + '</b> tarifnya <span class="gold-b">' + tarifPerTanggal(u) + '</span>. ' + esc(u.desc) + '</p>' + hitung +
-      '<p>Jadwal kosong dan total final dikonfirmasi admin — harga bisa berubah saat musim ramai.</p>';
-  }
-  if(ada('brio')) return jawabUnit(unitById(ada(' mt','manual') ? 'brio-mt' : ada(' at','matic') ? 'brio-at' : 'brio-mt')) + (ada(' mt','manual',' at','matic') ? '' : '<p>Yang matic (AT) Rp400.000/tanggal.</p>');
-  if(ada('mobilio')) return jawabUnit(unitById(ada(' mt','manual') ? 'mobilio-mt' : 'mobilio-at')) + (ada(' mt','manual',' at','matic') ? '' : '<p>Yang manual (MT) Rp400.000/tanggal.</p>');
-  if(ada('premio')) return jawabUnit(unitById(ada('10') ? 'premio-10' : 'premio-8'));
-  if(ada('rush')) return jawabUnit(unitById('rush-2025'));
-  if(ada('xenia') && ada('tss')) return jawabUnit(unitById('xenia-tss'));
-  if(ada('xenia')) return '<p>Ada dua Xenia: <b>Facelift AT</b> dan <b>TSS</b>, masing-masing <span class="gold-b">Rp400.000/tanggal</span>. Jadwal kosong dan total final dikonfirmasi admin.</p>';
-  for(var k=0;k<kunci.length;k++) if(ada(kunci[k][0])) return jawabUnit(unitById(kunci[k][1]));
-  if(ada('avanza')) return '<p>Ada dua Avanza: <b>TSS MT/AT Rp450.000/tanggal</b> dan <b>Grand Facelift MT Rp400.000/tanggal</b>.</p>';
-  if(ada('innova')) return '<p>Ada dua Innova: <b>Zenix + driver Rp1.000.000/tanggal</b> dan <b>Reborn Matsol Rp600.000/tanggal</b>.</p>';
-  if(ada('hiace','vvip','bus','rombongan','kapasitas','seat','kursi')) return JAWAB['hiace-bus'];
-  if(ada('syarat','ktp','sim','deposit','jaminan','dp','dokumen','verifikasi','bbm','bensin','tol','telat','denda')) return JAWAB.syarat;
-  if(ada('bandung timur','bandung selatan','jawa barat','cibiru','area layanan','melayani mana','antar ke')) return JAWAB.area;
-  if(ada('alamat','lokasi','di mana','dimana','maps','cinambo','ujungberung','ambil')) return JAWAB.alamat;
-  if(ada('booking','cara','pesan','order','reservasi','sewa gimana','gimana sewa')) return JAWAB.booking;
-  if(ada('sopir','driver','lepas kunci','nyetir sendiri','setir sendiri')) return JAWAB.sopir;
-  if(ada('mingguan','bulanan','tahunan','seminggu','sebulan','setahun','30 hari','30 tanggal','jangka panjang')) return JAWAB.lama;
-  if(ada('bandara','city tour','wisata','travel','layanan','jemput','drop','antar','tour')) return JAWAB.layanan;
-  if(ada('armada','mobil apa','unit apa','pilihan','tersedia apa')) return JAWAB.armada;
-  if(ada('tiktok','nomor','kontak','admin','whatsapp','wa ','telepon','hubungi')) return JAWAB.kontak;
-  if(ada('tarif','harga','berapa','biaya','ongkos','rate','sewa')) return JAWAB.tarif;
-  if(ada('halo','hai','hi ','pagi','siang','sore','malam','assalamu','permisi'))
-    return '<p>Halo! Aku bisa bantu jawab soal tarif 22 armada, syarat sewa, alamat, cara booking, dan paket wisata. Ketuk pertanyaan cepat di bawah, atau tulis pertanyaanmu.</p>';
-  return null;
-}
-
-
-var chatPanel = $('chatPanel'), chatMsgs = $('chatMsgs'), chatTerakhir = '', chatPernahBuka = false;
-function chatWaUpdate(){
-  var teks = chatTerakhir
-    ? 'Halo Lhandz Rental Car, saya mau tanya: ' + chatTerakhir
-    : 'Halo Lhandz Rental Car, saya mau tanya rental mobil di Bandung.';
-  $('chatWa1').href = waLink(0, teks);
-  $('chatWa2').href = waLink(1, teks);
-}
-function tambahMsg(kelas, html, teks){
-  var d = document.createElement('div');
-  d.className = 'msg ' + kelas;
-  if(teks != null) d.textContent = teks; else d.innerHTML = html;
-  chatMsgs.appendChild(d);
-  chatMsgs.scrollTop = chatMsgs.scrollHeight;
-  return d;
-}
-function balas(html){
-  if(GERAK_KURANG){ tambahMsg('bot', html); return; }
-  var t = tambahMsg('bot typing', null, '•••');
-  setTimeout(function(){ t.remove(); tambahMsg('bot', html); }, 380);
-}
-function tanyaChat(pertanyaan, jawaban){
-  chatTerakhir = pertanyaan;
-  tambahMsg('me', null, pertanyaan);
-  chatWaUpdate();
-  balas(jawaban || cariJawaban(pertanyaan) || JAWAB.belum);
-}
-function bukaChat(buka){
-  chatPanel.hidden = !buka;
-  document.body.classList.toggle('chat-open', buka);
-  $('chatFab').setAttribute('aria-expanded', buka ? 'true' : 'false');
-  if(buka && !chatPernahBuka){
-    chatPernahBuka = true;
-    tambahMsg('bot', '<p>Halo, selamat datang di <b>Lhandz Rental Car</b> Bandung. Tarif mulai <span class="gold-b">Rp350.000/tanggal</span>.</p><p>Mau tanya apa? Ketuk pertanyaan cepat di bawah, atau tulis sendiri.</p>');
-  }
-  if(buka) $('chatClose').focus();
-}
-$('chatFab').addEventListener('click', function(){ bukaChat(true); });
-$('chatClose').addEventListener('click', function(){ bukaChat(false); $('chatFab').focus(); });
-document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape' && !chatPanel.hidden) bukaChat(false);
-});
-Array.prototype.forEach.call(document.querySelectorAll('[data-tanya]'), function(b){
-  b.addEventListener('click', function(){
-    tanyaChat(b.textContent.trim(), JAWAB[b.getAttribute('data-tanya')]);
-  });
-});
-$('chatForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  var v = $('chatInput').value.trim();
-  if(!v) return;
-  $('chatInput').value = '';
-  tanyaChat(v);
-});
-chatMsgs.addEventListener('click', function(e){
-  var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-  if(a) bukaChat(false);
-});
-chatWaUpdate();
 
 /* ---- surat bookingan: form tinggal isi, suratnya jadi otomatis.
    Semua di perangkat pengguna: NIK tidak disimpan, tidak dikirim ke
@@ -2777,35 +2588,8 @@ if(total&&!reduce.matches&&'IntersectionObserver' in window){
   requestAnimationFrame(step);});},{threshold:.4});
  io.observe(total);
 }
-/* partikel debu emas: delta-time, berhenti di luar layar/tab tersembunyi */
-var hv=document.querySelector('.hero-visual');
-if(hv&&!reduce.matches){
- var cv=document.createElement('canvas');cv.className='lh-dust';cv.setAttribute('aria-hidden','true');hv.appendChild(cv);
- var ctx=cv.getContext('2d'),W=0,H=0,ps=[],run=false,raf=0,last=0,seed=7;
- function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
- function size(){var r=hv.getBoundingClientRect();W=cv.width=Math.max(1,r.width|0);H=cv.height=Math.max(1,r.height|0);
-  var n=fine.matches?42:16;ps=[];for(var i=0;i<n;i++)ps.push({x:rnd()*W,y:rnd()*H,r:.8+rnd()*1.7,v:4+rnd()*9,ph:rnd()*6.28});}
- function frame(t){if(!run)return;var dt=Math.min((t-last)/1000,.05)||.016;last=t;ctx.clearRect(0,0,W,H);
-  for(var i=0;i<ps.length;i++){var p=ps[i];p.y-=p.v*dt;p.x+=Math.sin(t/1400+p.ph)*6*dt;
-   if(p.y<-4){p.y=H+4;p.x=rnd()*W;}
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle='rgba(245,216,154,'+(.25+.35*Math.abs(Math.sin(t/900+p.ph)))+')';ctx.fill();}
-  raf=requestAnimationFrame(frame);}
- function setRun(on){if(on&&!run&&!document.hidden){run=true;last=performance.now();raf=requestAnimationFrame(frame);}
-  else if(!on&&run){run=false;cancelAnimationFrame(raf);}}
- size();addEventListener('resize',size,{passive:true});
- if('IntersectionObserver' in window)new IntersectionObserver(function(en){setRun(en[0].isIntersecting);}).observe(hv);else setRun(true);
- document.addEventListener('visibilitychange',function(){setRun(!document.hidden&&hv.getBoundingClientRect().bottom>0);});
- if(reduce.addEventListener)reduce.addEventListener('change',function(e){if(e.matches){setRun(false);cv.remove();}});
-}
-/* FAB muncul setelah hero lewat, denyut sekali */
-var fab=document.getElementById('chatFab'),hero=document.querySelector('.hero');
-if(fab&&hero&&!reduce.matches&&'IntersectionObserver' in window){
- var pulsed=false;
- new IntersectionObserver(function(en){var past=!en[0].isIntersecting&&en[0].boundingClientRect.top<0;
-  fab.classList.toggle('lh-show',past);
-  if(past&&!pulsed){pulsed=true;fab.classList.add('lh-pulse');}
- },{threshold:0}).observe(hero);
-}else if(fab){fab.classList.add('lh-show');}
+
+
 })();
 </script>
 
@@ -2842,20 +2626,6 @@ function hitung(){
 $('smWa').addEventListener('click',function(e){if(this.getAttribute('aria-disabled')==='true')e.preventDefault()});
 ['smUnit','smMulai','smSelesai'].forEach(function(id){$(id).addEventListener('change',hitung);$(id).addEventListener('input',hitung)});
 $('smMulai').min=hariIniStr();$('smSelesai').min=$('smMulai').min;if(!$('smMulai').value)$('smMulai').value=$('smMulai').min;if(!$('smSelesai').value)$('smSelesai').value=$('smMulai').value;hitung();
-/* galeri 3D ringan: miring mengikuti posisi geser */
-var track=$('g3Track');
-function miring(){var tengah=track.getBoundingClientRect().left+track.clientWidth/2;
- Array.prototype.forEach.call(track.children,function(c){var r=c.getBoundingClientRect(),d=(r.left+r.width/2-tengah)/track.clientWidth;
- c.style.setProperty('--ry',Math.max(-16,Math.min(16,-d*28))+'deg');c.style.setProperty('--ty',Math.abs(d)*18+'px')})}
-if(track){track.addEventListener('scroll',function(){requestAnimationFrame(miring)},{passive:true});miring()}
-/* chatbot tarif: pahami "brio 3 tanggal" */
-var quick=$('chatQuick');
-if(quick&&!quick.querySelector('[data-tanya="hitung"]')){
- var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-tanya','hitung');btn.textContent='Hitung tarif';
- btn.addEventListener('click',function(){var i=$('chatInput');i.value='Brio MT 3 tanggal berapa?';$('chatForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});
- quick.appendChild(btn);
-}
-/* hitung multi tanggal kini di dalam cariJawaban (satu sumber UNITS) */
 })();
 </script>
 </body>
