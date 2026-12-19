@@ -1158,6 +1158,7 @@ body.menu-open .burger .b-line:nth-child(3){transform:translateY(0) rotate(-45de
 .area-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.area-chips span{background:#171719;color:#D6B36A;border:1px solid rgba(214,179,106,.55);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;line-height:1.25}
 @media(min-width:760px){.smart-grid{grid-template-columns:1.4fr 1fr 1fr}.smart-hasil{grid-column:1/-1}.smart .btn{width:auto}}
 @media(prefers-reduced-motion:reduce){.g3{transition:none;transform:none}}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none;cursor:not-allowed}
 </style>
 </head>
 <body class="hero-cta-visible">
@@ -1732,6 +1733,12 @@ body.menu-open .burger .b-line:nth-child(3){transform:translateY(0) rotate(-45de
 'use strict';
 var UNITS = [{"id": "avanza-tss", "name": "Toyota Avanza TSS MT / AT", "title": "Toyota Avanza TSS", "sub": "MT / AT", "desc": "MPV tiga baris kursi untuk perjalanan keluarga dalam dan luar kota.", "tarif": 450000, "paket": null, "fotos": [["img/toyota-avanza-tss-hitam.webp", "Toyota Avanza TSS hitam"], ["img/toyota-avanza-tss-lhandz-rental-car.webp", "Toyota Avanza TSS Lhandz Rental Car"], ["img/toyota-avanza-tss-lhandz-tampak-lain.webp", "Toyota Avanza TSS Lhandz, tampak lain"]]}, {"id": "avanza-grand", "name": "Toyota Avanza Grand Facelift MT", "title": "Toyota Avanza Grand Facelift", "sub": "MT", "desc": "Serbaguna dan irit untuk kebutuhan harian keluarga.", "tarif": 400000, "paket": null, "fotos": [["img/foto-model-toyota-avanza-grand-facelift-putih.webp", "Foto model Toyota Avanza Grand Facelift putih"], ["img/toyota-avanza-grand-lhandz-rental-car.webp", "Toyota Avanza Grand Lhandz Rental Car"], ["img/foto-model-toyota-avanza-putih.webp", "Foto model Toyota Avanza putih"]]}, {"id": "mobilio-at", "name": "Honda Mobilio AT", "title": "Honda Mobilio", "sub": "AT", "desc": "MPV matic praktis untuk keluarga, nyaman di dalam kota.", "tarif": 450000, "paket": null, "fotos": [["img/foto-model-honda-mobilio-marun.webp", "Foto model Honda Mobilio marun"]]}, {"id": "mobilio-mt", "name": "Honda Mobilio MT", "title": "Honda Mobilio", "sub": "MT", "desc": "MPV manual efisien untuk perjalanan keluarga.", "tarif": 400000, "paket": null, "fotos": [["img/foto-model-honda-mobilio-marun.webp", "Foto model Honda Mobilio marun"]]}, {"id": "brio-at", "name": "Honda Brio AT", "title": "Honda Brio", "sub": "AT", "desc": "City car matic, lincah untuk keliling Bandung.", "tarif": 400000, "paket": null, "fotos": [["img/foto-model-honda-brio-kuning-hijau.webp", "Foto model Honda Brio kuning-hijau"], ["img/honda-brio-kuning.webp", "Honda Brio kuning"]]}, {"id": "brio-mt", "name": "Honda Brio MT", "title": "Honda Brio", "sub": "MT", "desc": "City car manual paling hemat di armada Lhandz.", "tarif": 350000, "paket": null, "fotos": [["img/foto-model-honda-brio-silver.webp", "Foto model Honda Brio silver"], ["img/honda-brio-silver.webp", "Honda Brio silver"]]}, {"id": "xenia", "name": "Daihatsu Xenia Facelift AT", "title": "Daihatsu Xenia Facelift", "sub": "AT", "desc": "MPV matic lega untuk keluarga dan rombongan kecil.", "tarif": 400000, "paket": null, "fotos": [["img/foto-model-daihatsu-xenia-facelift-silver.webp", "Foto model Daihatsu Xenia facelift silver"], ["img/daihatsu-xenia-facelift-putih.webp", "Daihatsu Xenia facelift putih"]]}, {"id": "xenia-tss", "name": "Daihatsu Xenia TSS", "title": "Daihatsu Xenia", "sub": "TSS", "desc": "MPV tiga baris kursi untuk perjalanan keluarga dalam dan luar kota.", "tarif": 400000, "paket": null, "fotos": [["img/foto-model-daihatsu-xenia-merah.webp", "Foto model Daihatsu Xenia merah"]]}, {"id": "rush-2025", "name": "Toyota Rush 2025", "title": "Toyota Rush", "sub": "2025", "desc": "SUV keluarga tahun 2025 untuk perjalanan dalam dan luar kota.", "tarif": 450000, "paket": null, "fotos": [["img/foto-model-toyota-rush-putih.webp", "Foto model Toyota Rush putih"]]}, {"id": "xpander", "name": "Mitsubishi Xpander", "title": "Mitsubishi Xpander", "sub": "MPV", "desc": "MPV keluarga tiga baris kursi untuk perjalanan dalam dan luar kota.", "tarif": 450000, "paket": null, "fotos": [["img/foto-model-mitsubishi-xpander-silver.webp", "Foto model Mitsubishi Xpander silver"]]}, {"id": "zenix", "name": "Toyota Innova Zenix + Driver", "title": "Toyota Innova Zenix", "sub": "+ Driver", "desc": "MPV premium sudah dengan driver, nyaman untuk keluarga atau bisnis.", "tarif": 1000000, "paket": null, "fotos": [["img/foto-model-toyota-innova-zenix-putih.webp", "Foto model Toyota Innova Zenix putih"], ["img/hero-zenix.webp", "Foto model Toyota Innova Zenix putih"], ["img/toyota-innova-zenix-lhandz-rental-car.webp", "Toyota Innova Zenix Lhandz Rental Car"]]}, {"id": "reborn", "name": "Toyota Innova Reborn Matsol", "title": "Toyota Innova Reborn", "sub": "Matsol", "desc": "Innova Reborn matic solar untuk keluarga maupun urusan kerja.", "tarif": 600000, "paket": null, "fotos": [["img/foto-model-toyota-innova-reborn-hitam.webp", "Foto model Toyota Innova Reborn hitam"], ["img/toyota-innova-reborn-hitam.webp", "Toyota Innova Reborn hitam"], ["img/reborn-kenali.webp", "Toyota Innova Reborn Lhandz, tampak depan"], ["img/toyota-innova-reborn-lhandz-tampak-belakang.webp", "Toyota Innova Reborn Lhandz, tampak belakang"]]}, {"id": "fortuner", "name": "Toyota Fortuner AT · + Driver", "title": "Toyota Fortuner", "sub": "AT · + Driver", "desc": "SUV gagah sudah dengan driver untuk perjalanan jauh dan acara resmi.", "tarif": 1100000, "paket": null, "plusDriver": true, "fotos": [["img/foto-model-toyota-fortuner-hitam.webp", "Foto model Toyota Fortuner hitam"], ["img/toyota-fortuner-hitam.webp", "Toyota Fortuner hitam"]]}, {"id": "pajero", "name": "Mitsubishi Pajero Dakar Matsol · + Driver", "title": "Mitsubishi Pajero Dakar", "sub": "Matsol · + Driver", "desc": "SUV premium matic solar sudah dengan driver.", "tarif": 1200000, "paket": null, "plusDriver": true, "fotos": [["img/foto-model-mitsubishi-pajero-dakar-hitam.webp", "Foto model Mitsubishi Pajero Dakar hitam"], ["img/mitsubishi-pajero-dakar-hitam.webp", "Mitsubishi Pajero Dakar hitam"]]}, {"id": "alphard", "name": "Toyota Alphard · + Driver", "title": "Toyota Alphard", "sub": "+ Driver", "desc": "MPV mewah sudah dengan driver untuk tamu penting, wedding, dan acara resmi.", "tarif": 2500000, "paket": null, "plusDriver": true, "fotos": [["img/foto-model-toyota-alphard-hitam.webp", "Foto model Toyota Alphard hitam"]]}, {"id": "hiace-commuter", "name": "Hiace Commuter 15 seat · Euro 4", "title": "Hiace Commuter", "sub": "15 seat · Euro 4", "desc": "Untuk rombongan keluarga, kantor, dan paket wisata.", "tarif": 1200000, "paket": null, "fotos": [["img/foto-model-toyota-hiace-commuter-putih.webp", "Foto model Toyota Hiace Commuter putih"], ["img/toyota-hiace-commuter-putih.webp", "Toyota Hiace Commuter putih"]]}, {"id": "premio-8", "name": "Hiace Premio VVIP 8 seat · Captain seat", "title": "Hiace Premio VVIP", "sub": "8 seat · Captain seat", "desc": "Captain seat, mobil + driver — kelas VVIP untuk tamu dan keluarga.", "tarif": 2200000, "paket": null, "fotos": [["img/foto-model-toyota-hiace-premio-putih.webp", "Foto model Toyota Hiace Premio putih"], ["img/hiace-premio-putih.webp", "Hiace Premio putih"], ["img/premio-kenali.webp", "Interior Hiace Premio VVIP Lhandz"], ["img/foto-model-toyota-hiace.webp", "Foto model Toyota Hiace"]]}, {"id": "premio-10", "name": "Hiace Premio VVIP 10 seat", "title": "Hiace Premio VVIP", "sub": "10 seat", "desc": "Premio VVIP 10 seat untuk rombongan yang ingin tetap nyaman.", "tarif": 2200000, "paket": null, "fotos": [["img/foto-model-toyota-hiace-premio-putih.webp", "Foto model Toyota Hiace Premio putih"], ["img/hiace-premio-putih-282f734f.webp", "Hiace Premio putih"]]}, {"id": "elf-long", "name": "Elf Long 19 seat · + Driver", "title": "Elf Long", "sub": "19 seat · + Driver", "desc": "Minibus 19 seat sudah dengan driver untuk rombongan keluarga dan wisata.", "tarif": 1400000, "paket": null, "plusDriver": true, "fotos": [["img/foto-model-isuzu-elf-long-silver.webp", "Foto model Isuzu Elf Long silver"]]}, {"id": "bus-33", "name": "Bus Pariwisata Seat 33 · + Supir", "title": "Bus Pariwisata Seat 33", "sub": "+ Supir", "desc": "Bus 33 seat sudah dengan supir untuk paket wisata rombongan.", "tarif": 3300000, "paket": null, "fotos": [["img/bus-pariwisata-seat-33-teal.webp", "Bus Pariwisata Seat 33 teal"], ["img/bus-kenali.webp", "Interior bus pariwisata"]]}, {"id": "bus-60", "name": "Bus Pariwisata Seat 60 · + Driver", "title": "Bus Pariwisata Seat 60", "sub": "+ Driver", "desc": "Bus besar 60 seat sudah dengan driver untuk rombongan besar.", "tarif": 4200000, "paket": null, "fotos": [["img/bus-pariwisata-seat-60-teal.webp", "Bus Pariwisata Seat 60 teal"], ["img/armada-bus-pariwisata-teal.webp", "Armada bus pariwisata teal"]]}];
 var ADMIN = ['6285724605592','6289505163928'];
+/* SATU SUMBER DATA (Astra P0): UNITS = katalog bertarif; TOTAL_ARMADA = total
+   armada usaha (22) termasuk 1 unit yang belum ada kartu/tarifnya — jangan
+   mengarang nama/tarif unit ke-22. Semua hitungan, select, dan chatbot
+   membaca dari sini, bukan dari jumlah kartu DOM atau teks statis. */
+var TOTAL_ARMADA = 22;
+window.LH_DATA = {units: UNITS, totalArmada: TOTAL_ARMADA, admin: ADMIN};
 var MULAI = 350000;
 var state = {durasi:1, sopir:''};
 var lhReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1752,6 +1759,15 @@ function $(id){return document.getElementById(id)}
 function rp(n){return 'Rp' + n.toLocaleString('id-ID')}
 function tarifPerTanggal(u){return rp(u.tarif) + '/tanggal' + (u.plusDriver ? ' + Driver' : '')}
 function unitById(id){for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i]; return null}
+(function isiSelectDariUnits(){
+  [['fUnit',true],['bUnit',false]].forEach(function(pair){
+    var sel=$(pair[0]); if(!sel) return;
+    var awal=sel.options[0]?sel.options[0].outerHTML:'';
+    sel.innerHTML=awal+UNITS.map(function(u){
+      return '<option value="'+u.id+'">'+esc(u.name)+(pair[1]?' — '+tarifPerTanggal(u):'')+'</option>';
+    }).join('');
+  });
+})();
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 /* tanggal: minimal hari ini (waktu setempat) */
@@ -1867,14 +1883,14 @@ function pilihUnit(id){
 }
 
 /* filter armada: chip geser, kartu masuk bergantian, hitungan jelas */
-var NAMA_FILTER = {semua:'22 armada', city:'City car', keluarga:'Keluarga / MPV',
+var NAMA_FILTER = {semua:TOTAL_ARMADA+' armada', city:'City car', keluarga:'Keluarga / MPV',
   premium:'Premium / SUV', minibus:'Minibus / Hiace', bus:'Bus pariwisata'};
 function hitungKatalog(){
   var label = {semua:'Semua', city:'City car', keluarga:'Keluarga / MPV',
     premium:'Premium / SUV', minibus:'Minibus / Hiace', bus:'Bus pariwisata'};
   var semua = document.querySelectorAll('.car').length;
   Object.keys(label).forEach(function(f){
-    var n = f === 'semua' ? semua
+    var n = f === 'semua' ? TOTAL_ARMADA
       : document.querySelectorAll('.car[data-cat="' + f + '"]').length;
     var chip = document.querySelector('[data-filter="' + f + '"] b');
     if(chip) chip.textContent = n;
@@ -1945,13 +1961,13 @@ function setFilter(f, diam, tahanPilihan, posisiAwal){
       tampilList.forEach(function(c){ c.style.transition = ''; c.style.zIndex = ''; });
     }, 220);
   }
-  $('fleetCount').textContent = f === 'semua' ? n + ' armada · tarif per tanggal terbuka'
+  $('fleetCount').textContent = f === 'semua' ? TOTAL_ARMADA + ' armada · tarif per tanggal terbuka'
     : n + ' armada ' + NAMA_FILTER[f];
   if(!tahanPilihan) $('bbNeed').value = f;
   var pilihan = $('bbNeed').value;
   $('bbHasil').textContent = (pilihan === 'bandara' || pilihan === 'wisata')
-    ? n + ' armada di katalog · unit untuk layanan ini dikonfirmasi admin'
-    : (f === 'semua' ? n + ' armada di katalog' : n + ' armada ' + NAMA_FILTER[f] + ' di katalog');
+    ? TOTAL_ARMADA + ' armada · unit untuk layanan ini dikonfirmasi admin'
+    : (f === 'semua' ? TOTAL_ARMADA + ' armada di katalog' : n + ' armada ' + NAMA_FILTER[f] + ' di katalog');
   gerakPill();
   if(aktif && filtersEl){
     var tujuan = aktif.offsetLeft - (filtersEl.clientWidth - aktif.offsetWidth) / 2;
@@ -2369,13 +2385,31 @@ var JAWAB = {
   kontak: '<p>Admin 1: <b>0857-2460-5592</b> · Admin 2: <b>0895-0516-3928</b>. TikTok-nya <b>@lhandzrentalcar</b>. Tombol WhatsApp-nya ada di bawah panel ini.</p>',
   belum: '<p>Yang itu belum ada di info website, jadi aku tidak mau mengarang. Tanyakan langsung ke admin lewat tombol WhatsApp di bawah — pertanyaanmu ikut terkirim.</p>'
 };
+JAWAB.tarif = '<p>Tarif Lhandz mulai <span class="gold-b">'+rp(MULAI)+'/tanggal</span>, '+TOTAL_ARMADA+' armada:</p><ul>' +
+  UNITS.map(function(u){return '<li>'+esc(u.name)+' <b>'+rp(u.tarif)+'</b></li>'}).join('') +
+  '</ul><p>Semua per tanggal. Harga bisa berubah saat musim ramai; tarif final dikonfirmasi admin. Tulis misalnya \'Brio MT 3 tanggal berapa?\' untuk hitungan totalnya.</p>';
+JAWAB.armada = '<p>Ada '+TOTAL_ARMADA+' armada: '+UNITS.map(function(u){return esc(u.name)}).join(', ')+'. Foto dan tarifnya ada di bagian <a href="#armada">Armada</a>.</p>';
+function jumlahTanggalDari(q){
+  var t=' '+q.toLowerCase()+' ';
+  var kata={satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10};
+  var m=t.match(/(\d+)\s*(tanggal|hari|malam)/);
+  if(m) return Math.min(90,Math.max(1,parseInt(m[1],10)));
+  for(var k in kata){ if(t.indexOf(' '+k+' tanggal')>-1||t.indexOf(' '+k+' hari')>-1) return kata[k]; }
+  if(t.indexOf('seminggu')>-1||t.indexOf('sepekan')>-1) return 7;
+  if(t.indexOf('sebulan')>-1) return 30;
+  return 1;
+}
 function cariJawaban(q){
   var t = ' ' + q.toLowerCase() + ' ';
   function ada(){ for(var i=0;i<arguments.length;i++) if(t.indexOf(arguments[i]) > -1) return true; return false; }
   var kunci = [['xpander','xpander'],['alphard','alphard'],['elf','elf-long'],['zenix','zenix'],['reborn','reborn'],['fortuner','fortuner'],['pajero','pajero'],['xenia','xenia'],
     ['commuter','hiace-commuter'],['60','bus-60'],['33','bus-33'],['tss','avanza-tss'],['grand','avanza-grand']];
+  var jumlahTgl = jumlahTanggalDari(q);
   function jawabUnit(u){
-    return '<p><b>' + esc(u.name) + '</b> tarifnya <span class="gold-b">' + tarifPerTanggal(u) + '</span>. ' + esc(u.desc) + ' Jadwal kosong dan total final dikonfirmasi admin — harga bisa berubah saat musim ramai.</p>';
+    var hitung = jumlahTgl > 1
+      ? '<p>Untuk <b>' + jumlahTgl + ' tanggal</b>: ' + rp(u.tarif) + ' × ' + jumlahTgl + ' = <span class="gold-b">' + rp(u.tarif*jumlahTgl) + '</span>.</p>' : '';
+    return '<p><b>' + esc(u.name) + '</b> tarifnya <span class="gold-b">' + tarifPerTanggal(u) + '</span>. ' + esc(u.desc) + '</p>' + hitung +
+      '<p>Jadwal kosong dan total final dikonfirmasi admin — harga bisa berubah saat musim ramai.</p>';
   }
   if(ada('brio')) return jawabUnit(unitById(ada(' mt','manual') ? 'brio-mt' : ada(' at','matic') ? 'brio-at' : 'brio-mt')) + (ada(' mt','manual',' at','matic') ? '' : '<p>Yang matic (AT) Rp400.000/tanggal.</p>');
   if(ada('mobilio')) return jawabUnit(unitById(ada(' mt','manual') ? 'mobilio-mt' : 'mobilio-at')) + (ada(' mt','manual',' at','matic') ? '' : '<p>Yang manual (MT) Rp400.000/tanggal.</p>');
@@ -2762,23 +2796,35 @@ if(fab&&hero&&!reduce.matches&&'IntersectionObserver' in window){
 (function(){
 var $=function(id){return document.getElementById(id)};
 var smUnit=$('smUnit'),fUnit=$('fUnit');
-if(smUnit&&fUnit){smUnit.innerHTML=fUnit.innerHTML;smUnit.value='brio-mt';}
+var DATA=(window.LH_DATA&&window.LH_DATA.units)||[];
+function unitSm(id){for(var i=0;i<DATA.length;i++)if(DATA[i].id===id)return DATA[i];return DATA[0]}
+if(smUnit){smUnit.innerHTML=DATA.map(function(u){return '<option value="'+u.id+'">'+u.name+' — Rp'+u.tarif.toLocaleString('id-ID')+'/tanggal</option>'}).join('');smUnit.value='brio-mt';}
 function rp2(n){return 'Rp'+n.toLocaleString('id-ID')}
 function tgl(v){return v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''}
+function hariIniStr(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function hitung(){
- var opt=smUnit.options[smUnit.selectedIndex],teks=opt?opt.text:'';
- var m=teks.match(/Rp([\d.]+)/),tarif=m?parseInt(m[1].replace(/\./g,''),10):350000;
- var a=$('smMulai').value,b=$('smSelesai').value,jumlah=1,valid=true;
- if(a&&b){jumlah=Math.round((new Date(b)-new Date(a))/86400000)+1;if(jumlah<1){valid=false;jumlah=1}}
- $('smTotal').textContent=rp2(tarif*jumlah);
- $('smRumus').textContent=valid?(teks.split(' — ')[0]+' · '+rp2(tarif)+' × '+jumlah+' tanggal'):'Tanggal selesai sebelum tanggal mulai — perbaiki dulu ya';
- var pesan='Halo Admin Lhandz, saya mau cek ketersediaan '+teks.split(' — ')[0]+(a?' mulai '+tgl(a):'')+(b?' sampai '+tgl(b):'')+' ('+jumlah+' tanggal). Estimasi website '+rp2(tarif*jumlah)+'. Masih kosong?';
- $('smWa').href='https://wa.me/6285724605592?text='+encodeURIComponent(pesan);
+ var u=unitSm(smUnit.value),tarif=u?u.tarif:350000,nama=u?u.name:'Armada';
+ var a=$('smMulai').value,b=$('smSelesai').value,jumlah=1,galat='';
+ if(a&&a<hariIniStr())galat='Tanggal mulai sudah lewat — pilih hari ini atau sesudahnya ya';
+ else if(a&&b){jumlah=Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)+1;
+   if(jumlah<1)galat='Tanggal selesai sebelum tanggal mulai — perbaiki dulu ya';}
+ var cta=$('smWa');
+ if(galat){
+   $('smTotal').textContent='—';
+   $('smRumus').textContent=galat;
+   cta.removeAttribute('href');cta.setAttribute('aria-disabled','true');cta.setAttribute('tabindex','-1');
+ }else{
+   $('smTotal').textContent=rp2(tarif*jumlah);
+   $('smRumus').textContent=nama+' · '+rp2(tarif)+' × '+jumlah+' tanggal';
+   var pesan='Halo Admin Lhandz, saya mau cek ketersediaan '+nama+(a?' mulai '+tgl(a):'')+(b?' sampai '+tgl(b):'')+' ('+jumlah+' tanggal). Estimasi website '+rp2(tarif*jumlah)+'. Masih kosong?';
+   cta.href='https://wa.me/6285724605592?text='+encodeURIComponent(pesan);
+   cta.removeAttribute('aria-disabled');cta.removeAttribute('tabindex');
+ }
  if(fUnit&&smUnit.value)fUnit.value=smUnit.value;
 }
+$('smWa').addEventListener('click',function(e){if(this.getAttribute('aria-disabled')==='true')e.preventDefault()});
 ['smUnit','smMulai','smSelesai'].forEach(function(id){$(id).addEventListener('change',hitung);$(id).addEventListener('input',hitung)});
-var hariIni=new Date();hariIni.setMinutes(hariIni.getMinutes()-hariIni.getTimezoneOffset());
-$('smMulai').min=hariIni.toISOString().slice(0,10);$('smSelesai').min=$('smMulai').min;hitung();
+$('smMulai').min=hariIniStr();$('smSelesai').min=$('smMulai').min;hitung();
 /* galeri 3D ringan: miring mengikuti posisi geser */
 var track=$('g3Track');
 function miring(){var tengah=track.getBoundingClientRect().left+track.clientWidth/2;
@@ -2792,18 +2838,7 @@ if(quick&&!quick.querySelector('[data-tanya="hitung"]')){
  btn.addEventListener('click',function(){var i=$('chatInput');i.value='Brio MT 3 tanggal berapa?';$('chatForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});
  quick.appendChild(btn);
 }
-if(typeof window.cariJawaban==='function'){
- var asli=window.cariJawaban;
- window.cariJawaban=function(q){
-  var teks=String(q||'').toLowerCase(),m=teks.match(/(\d+)\s*(tanggal|hari)/);
-  var jawab=asli(q);
-  if(m&&jawab){var jumlah=Math.min(90,parseInt(m[1],10));
-   var harga=jawab.match(/Rp([\d.]+)/);
-   if(harga){var tarif=parseInt(harga[1].replace(/\./g,''),10);
-    jawab+='<p>Untuk <b>'+jumlah+' tanggal</b>: '+rp2(tarif)+' × '+jumlah+' = <span class="gold-b">'+rp2(tarif*jumlah)+'</span>. Ketersediaan dan total final dikonfirmasi admin.</p>';}}
-  return jawab;
- };
-}
+/* hitung multi tanggal kini di dalam cariJawaban (satu sumber UNITS) */
 })();
 </script>
 </body>
