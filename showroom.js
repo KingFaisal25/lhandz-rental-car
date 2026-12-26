@@ -3,13 +3,15 @@ const $=s=>document.querySelector(s),cards=[...document.querySelectorAll('#fleet
 if(!cards.length||!frame)return
 const sorted=cards.sort((a,b)=>a.dataset.unit==='zenix'?-1:b.dataset.unit==='zenix'?1:0)
 let n=0,x=0,y=0,drag=false
+$('#lrNo').textContent='01 / '+cards.length
+$('.chip[data-filter=semua] b').textContent=cards.length
 function show(add){
  n=(n+add+cards.length)%cards.length
  const car=sorted[n],img=car.querySelector('img'),name=car.querySelector('h3').textContent,price=car.querySelector('.price b').firstChild.textContent
  image.srcset=img.srcset;image.src=img.src;image.alt=img.alt
  $('#heroPhoto').dataset.foto=car.dataset.unit
  $('#heroPhoto').setAttribute('aria-label','Lihat '+name)
- $('#heroCapTitle').textContent=name;$('#heroPriceLabel').textContent='Tarif unit';$('#heroPriceValue').firstChild.textContent=price
+ $('#heroCapTitle').textContent=name;$('#heroPriceLabel').textContent=/driver|sopir/i.test(name+car.querySelector('.price').textContent)?'+ sopir':'Tarif unit';$('#heroPriceValue').firstChild.textContent=price
  $('#heroCapSub').textContent='Ketuk untuk melihat foto'
  $('.stage-word').textContent=name.split(' ')[1]||'Lhandz'
  $('#lrNo').textContent=String(n+1).padStart(2,'0')+' / '+cards.length
@@ -31,9 +33,10 @@ const update=()=>{
   a.classList.toggle('lr-hide',!pass)
   if(pass&&(cat==='semua'||a.dataset.cat===cat))count++
  }
- $('#fleetCount').textContent=count?count+' armada cocok':'Belum ada hasil. Coba nama atau tarif lain.'
+ $('#fleetCount').textContent=count?count+' pilihan tarif':'Belum ada hasil. Coba nama atau tarif lain.'
 }
 for(const k of ['#lrName','#lrBudget','#sortHarga'])$(k).addEventListener('input',()=>requestAnimationFrame(update))
 $('.filters').addEventListener('click',()=>requestAnimationFrame(update))
+update()
 $('#chatWa1').textContent='0857 2460 5592';$('#chatWa2').textContent='0895 0516 3928'
 })()
