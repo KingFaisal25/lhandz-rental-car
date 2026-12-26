@@ -1,0 +1,6 @@
+@media(prefers-reduced-motion:no-preference){
+ html:not(.flat-mode) [data-depth]{transform:perspective(1060px) rotateX(var(--pitch,0deg)) rotateY(var(--turn,0deg));transition:transform .42s cubic-bezier(.2,.72,.26,1);transform-style:preserve-3d}
+ html:not(.flat-mode) [data-depth][data-tilting]{transition:transform .12s ease-out}
+ html:not(.flat-mode) [data-layer]{transform:translateZ(var(--z,24px))}
+}
+@media(prefers-reduced-motion:reduce){[data-depth],[data-layer]{animation:none!important;transition:none!important;transform:none!important}}
